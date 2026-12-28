@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23286459%27/%3E%3Cpath d=%27M13 6L6 13l7 7M6 13h12a7 7 0 0 1 0 14%27 stroke=%27white%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+  <title>Return Window · Return &amp; exchange deadlines</title>
+  <meta name="description" content="Check a purchase against 100 U.S. store policies. See your return and exchange options, then save the deadline to your calendar.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="account-rail" aria-label="Account"><button type="button" id="open-profile" class="secondary">Sign in / Create profile</button><button type="button" id="rail-reminders" class="secondary">🔔 My reminders</button></aside>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <span class="receipt-mark" aria-hidden="true">↩</span>
+        <h1>Return Window</h1>
+      </div>
+      <p class="tagline">When does your return window close?</p>
+      <p class="intro">Check return and exchange dates for 100 U.S. stores.</p>
+      <div class="start-links">
+        <a id="sample" href="#sample" target="_blank" rel="noopener">Try a sample receipt ↗</a>
+      </div>
+      <dialog id="account-panel" aria-labelledby="account-heading"></dialog>
+      <details class="privacy">
+        <summary>Privacy &amp; data</summary>
+        <p id="data-notice">Your profile and scheduled reminders are saved on the app server. For a reminder, the selected delivery provider receives the destination and message, including the item and deadline. Other receipt entries stay in this tab until you reload. <strong>Keep</strong> saves a short note (item name, store, purchase or delivery date, "Keep", and the date you saved it) in this browser's local storage on this device until you delete it under "Saved items". <strong>Add to calendar</strong> saves an .ics calendar file to your device. For stores without supported rules, Keep also saves the store, the SKU if you typed one, the order and delivery dates you entered, the policy link and "No deadline calculated". No prices or payment details are saved. <strong>Search the store</strong> links open the store's own website in a new tab, only when you click one. The link carries only the store name and the item name or SKU you typed: no image, dates, order number, price or payment details. The store list is built into this app, and manual calculation is available as a guest. <strong>AI scan</strong> reads only the screenshots you choose to send. The app does not save the images you send for scanning. Find product photo sends the selected retailer, item name, optional SKU and visible product details to Brave Search. Brave receives text only. Loading a matched thumbnail contacts Brave’s image service. </p>
+        <p>For a live AI scan, the app server sends your selected images to the configured provider, Google Gemini or OpenAI. The server records usage metadata and can optionally save model responses for evaluation. Resend delivers scheduled email reminders. These providers control their own retention; this project has not verified their retention periods.</p>
+      </details>
+    </div>
+  </header>
+
+
+  <main>
+    <form id="receipt-form" novalidate>
+      <fieldset class="step">
+        <legend>Store</legend>
+        <label for="store-search">Search the U.S. store directory</label>
+        <input type="search" id="store-search" placeholder="Search by store name" autocomplete="off" aria-describedby="store-current store-hint">
+        <ul id="store-results" class="store-results" aria-label="Matching stores"></ul>
+        <p class="small strong" id="store-current" aria-live="polite"></p>
+        <p class="small muted" id="store-hint">Search for the retailer printed on your receipt.</p>
+
+        <div id="gap-brand">
+        <label for="brand">Store brand</label>
+        <select id="brand" name="brand">
+          <option value="gap">Gap</option>
+          <option value="gap_factory">Gap Factory</option>
+          <option value="old_navy">Old Navy</option>
+          <option value="banana_republic">Banana Republic</option>
+          <option value="athleta">Athleta</option>
+        </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend>Receipt</legend>
+        <div class="entry-mode" role="radiogroup" aria-label="How do you want to enter the receipt?">
+          <label class="mode-opt"><input type="radio" name="entry" value="ai"> <span>AI scan</span></label>
+          <label class="mode-opt"><input type="radio" name="entry" value="manual" checked> <span>Enter manually</span></label>
+        </div>
+
+        <!-- #33 / D-29: opt-in AI scan. The image is sent only after the shopper presses "Send to AI scan". -->
+        <section class="ocr ai" id="ai-panel" aria-label="AI scan" hidden>
+          <p id="ai-disclosure" class="small"></p>
+          <div id="ai-ready" hidden>
+            <p class="small" id="ai-allowance" role="status"></p>
+            <label for="ai-file">Receipt screenshots or photos (pages of one receipt, in order)</label>
+            <input type="file" id="ai-file" accept="image/*" multiple aria-describedby="ai-batch">
+            <ul id="ai-files" class="ai-files" aria-label="Screenshots to scan" hidden></ul>
+            <p class="small" id="ai-batch" aria-live="polite"></p>
+            <button type="button" id="ai-send" class="secondary" disabled>Send to AI scan</button>
+          </div>
+          <p id="ai-status" class="small" role="status" aria-live="polite"></p>
+          <div id="ai-actions" class="ai-actions"></div>
+        </section>
+
+        <div id="ocr-review" hidden></div>
+
+        <div id="af-vip" hidden>
+        <label for="afVip">Did you have VIP myAbercrombie status on the order date? <span class="muted small">(VIP status gives 60 days)</span></label>
+        <select id="afVip">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-41 (HI6): Hollister only. -->
+        <div id="hco-gold" hidden>
+        <label for="hcoGold">Did you have Gold status in Hollister House Rewards on the order date? <span class="muted small">(Gold status gives 60 days)</span></label>
+        <select id="hcoGold">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-42 (ONI5): Old Navy only. -->
+        <div id="on-encore" hidden>
+        <label for="onEncore">Longer Encore return window for this purchase? <span class="muted small">(you were signed in online or gave your phone number in store)</span></label>
+        <select id="onEncore">
+          <option value="">Choose…</option>
+          <option value="none">No (not Premier or All-Access, or not signed in)</option>
+          <option value="premier">Encore Premier (signed in online or provided phone in store) (45 days for returns)</option>
+          <option value="all_access">Encore All-Access Cardmember (60 days for returns)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-47 (JCI5): J.Crew only. Loyalty points rule out an exchange (JC-R04). -->
+        <div id="jc-points" hidden>
+        <label for="jcPoints">Did you pay in part with J.Crew loyalty points? <span class="muted small">(J.Crew doesn't exchange items paid with points)</span></label>
+        <select id="jcPoints">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-56 (ANI9): Anthropologie only, asked once per receipt. Gift card amounts are refunded as merchandise credit (AN-R11). -->
+        <div id="an-giftcard" hidden>
+        <label for="anGiftCard">Did you pay with an Anthropologie gift card? <span class="muted small">(gift card purchases are refunded as merchandise credit)</span></label>
+        <select id="anGiftCard">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="all">Yes, for the whole purchase</option>
+          <option value="part">Yes, for part of it</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-46 (ZAI2): Zara only. A longer return period printed on the shopper's documents (ZA-R02). Starts at "No". -->
+        <div id="za-written" hidden>
+        <label for="zaWritten">Does your receipt, order or shipping confirmation, or Zara order detail show a later return-by date? <span class="muted small">(Zara: "unless a longer period of time is specified in writing")</span></label>
+        <select id="zaWritten">
+          <option value="no">No, nothing longer is shown</option>
+          <option value="yes">Yes, it shows a return-by date</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        <div id="za-written-date" hidden>
+          <label for="writtenDate">Return-by date shown on your Zara document <span class="muted small">(MM/DD/YYYY)</span></label>
+          <input type="text" id="writtenDate" name="writtenDate" class="date-text" inputmode="numeric" autocomplete="off">
+          <p class="small field-error" id="writtenDate-error" role="alert" hidden></p>
+        </div>
+        </div>
+
+        <!-- D-51 (ADI12): adidas only, for a store purchase. A store-tablet order shipped home counts as an online order. -->
+        <div id="ad-store-order" hidden>
+        <label for="adStoreOrder">How did you get the item from the adidas store?</label>
+        <select id="adStoreOrder">
+          <option value="">Choose…</option>
+          <option value="carried">I bought it and took it with me (store receipt)</option>
+          <option value="tablet">It was ordered on a store tablet and shipped to me (I have an order confirmation)</option>
+          <option value="outlet">I bought it at an adidas outlet store</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-51 (ADI6): adidas only, for an online order. -->
+        <div id="ad-prime" hidden>
+        <label for="adPrime">Did you order with Buy with Prime (checkout through Amazon)?</label>
+        <select id="adPrime">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-60 (VUI4): Vuori only. -->
+        <div class="th-receipt" hidden>
+        <label>Hilfiger Club member at purchase?<select id="thMember"><option value="">Choose...</option><option value="no">No</option><option value="yes">Yes</option><option value="unknown">Not sure</option></select></label>
+        <label>Where will you return it?<select id="thRoute"><option value="">Choose...</option><option value="mail">Mail to warehouse</option><option value="store">Tommy Hilfiger store</option></select></label>
+        <label>Return documentation<select id="thProof"><option value="">Choose...</option><option value="slip">Return slip</option><option value="alternative">Complete alternate order and contact details</option><option value="unknown">Missing or unsure</option></select></label>
+      </div>
+        <div class="rl-receipt" hidden>
+        <label>How was the order paid?<select id="rlPayment"><option value="">Choose...</option><option value="card">Original tender (including standard PayPal)</option><option value="gift_card">Gift card, including split payment</option><option value="gift_receipt">Returning as gift recipient</option><option value="excluded">Afterpay, PayPal Pay Later or Klarna Financing</option><option value="unknown">Not sure</option></select></label>
+        <label>How was the purchase received?<select id="rlFulfillment"><option value="">Choose...</option><option value="shipped">Shipped to you</option><option value="pickup">Pickup or ship to store</option><option value="unknown">Not sure</option></select></label>
+        <label>Original invoice or store receipt details?<select id="rlProof"><option value="">Choose...</option><option value="yes">Yes</option><option value="unknown">Missing or unsure</option></select></label>
+      </div>
+        <div class="tn-receipt" hidden>
+        <label>Did you pay with PayPal, Klarna or Apple Pay?<select id="tnMobilePay"><option value="">Choose...</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select></label>
+        <label>Are you an XPLR Pass member?<select id="tnMember"><option value="">Choose...</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select></label>
+        <label>Was any of the purchase paid with a gift card?<select id="tnGiftCard"><option value="">Choose...</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select></label>
+      </div>
+        <div id="ck-member" hidden>
+          <label for="ckMember">Were you a My Calvin Rewards member?</label>
+          <select id="ckMember"><option value="">Choose…</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select>
+        </div>
+        <div id="ev-payment" hidden>
+          <label for="evPayment">How did you pay?</label>
+          <select id="evPayment">
+            <option value="">Choose…</option>
+          <option value="original">Payment card or other original payment</option>
+          <option value="credit">Everlane gift card or credit</option>
+          <option value="cash">Cash</option>
+          <option value="unsure">Not sure</option>
+          </select>
+        </div>
+        <div id="co-receipt" hidden>
+<label id="coRoute-label">Where will you return it?
+  <select id="coRoute">
+    <option value="">Choose…</option>
+    <option value="store">Columbia Brand or Factory store</option>
+    <option value="mail">Mail to the warehouse</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label>
+<label id="coProof-label">Proof of purchase
+  <select id="coProof">
+    <option value="">Choose…</option>
+    <option value="matched">Receipt, order confirmation or matched account</option>
+    <option value="id">No receipt or match, but I have government-issued photo ID</option>
+    <option value="none">No receipt, account match or ID</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label>
+<label id="coPayment-label">What did you use to pay?
+  <select id="coPayment">
+    <option value="">Choose…</option>
+    <option value="card">Card or other standard tender</option>
+    <option value="paypal">PayPal</option>
+    <option value="klarna">Klarna</option>
+    <option value="credit">Gift card or merchandise credit</option>
+    <option value="rewards">Used loyalty rewards for part or all of the purchase</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label>
+<div id="coGroup-label"><label>Order program
+  <select id="coGroup">
+    <option value="">Choose…</option>
+    <option value="standard">Standard purchase</option>
+    <option value="partner">Professional or Partner purchase</option>
+    <option value="fan">Fans & Followers discount</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label></div>
+<div id="coCount-label"><label>How many items are in the online return?
+  <select id="coCount">
+    <option value="">Choose…</option>
+    <option value="small">1 through 9</option>
+    <option value="large">10 or more</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label></div>
+</div>
+        <div id="ex-receipt" hidden>
+<label id="exRoute-label">Where will you return it?
+  <select id="exRoute">
+    <option value="">Choose…</option>
+    <option value="store">U.S. Express or Express Men retail store</option>
+    <option value="outlet">U.S. Express Factory Outlet</option>
+    <option value="mail">Mail</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label>
+<label id="exRetail-label">Which retailer sold it?
+  <select id="exRetail">
+    <option value="">Choose…</option>
+    <option value="regular">Express retail or Express.com</option>
+    <option value="outlet">Express Factory Outlet</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label>
+<label id="exProof-label">Receipt or lookup result
+  <select id="exProof">
+    <option value="">Choose…</option>
+    <option value="original">Original receipt, order confirmation or matched transaction</option>
+    <option value="gift">Gift receipt</option>
+    <option value="none">Express looked up the transaction and could not find it</option>
+    <option value="pending">No receipt, lookup still pending</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label>
+<div id="exPieces-label"><label>Number of pieces in the courtesy exchange
+  <select id="exPieces">
+    <option value="">Choose…</option>
+    <option value="within">1 to 3 pieces</option>
+    <option value="over">More than 3 pieces</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label></div>
+<div id="exReplacement-label"><label>Replacement merchandise value
+  <select id="exReplacement">
+    <option value="">Choose…</option>
+    <option value="enough">Equal or higher, I can pay any difference</option>
+    <option value="lower">Lower value</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label></div>
+</div>
+        <div id="ar-receipt" hidden>
+<label>Original payment method<select id="arPayment"><option value="unsure">Not sure</option><option value="card">Card or other standard payment</option><option value="paypal">PayPal</option><option value="bnpl">Payment plan</option><option value="gift_card">Gift card</option></select></label>
+<label id="ar-gift" hidden>Did you buy this item as a gift?<select id="arGift"><option value="">Choose…</option><option value="no">No</option><option value="yes">Yes</option><option value="unsure">Not sure</option></select></label>
+<div id="ar-fulfillment" hidden><label>Online order fulfillment<select id="arFulfillment"><option value="">Choose…</option><option value="shipped">Shipped to me</option><option value="pickup">Boutique pickup</option><option value="unsure">Not sure</option></select></label></div></div>
+        <div id="vu-amazon" hidden>
+        <label for="vuAmazonPay">Did you pay with Amazon Pay? <span class="muted small">(Vuori gives a gift card instead of a refund after day 90)</span></label>
+        <select id="vuAmazonPay">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-62 (ATI5): Athleta only. -->
+        <div id="at-encore" hidden>
+        <label for="atEncore">Longer Encore return window for this purchase? <span class="muted small">(you were signed in online or gave your phone number in store)</span></label>
+        <select id="atEncore">
+          <option value="">Choose…</option>
+          <option value="none">No (not Premier or All-Access, or not signed in)</option>
+          <option value="premier">Encore Premier (45 days for returns)</option>
+          <option value="all_access">Encore All-Access Cardmember (60 days for returns)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-61 (BRI5): Banana Republic only. -->
+        <div id="br-encore" hidden>
+        <label for="brEncore">Longer Encore return window for this purchase? <span class="muted small">(you were signed in online or gave your phone number in store)</span></label>
+        <select id="brEncore">
+          <option value="">Choose…</option>
+          <option value="none">No (not Premier or All-Access, or not signed in)</option>
+          <option value="premier">Encore Premier (45 days for returns)</option>
+          <option value="all_access">Encore All-Access Cardmember (60 days for returns)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-41 (HI12) / D-42 (ONI10) / D-52 (UAI4) / D-47 (JCI8) / D-46 (ZAI7) / D-53 (PTI6) / D-50 (LVI7) / D-60 (VUI8) / D-62 (ATI10) / D-61 (BRI10): Hollister, Old Navy, Under Armour, J.Crew, Zara, Patagonia, Levi's and Vuori and Athleta. Starts at "Yes": the shopper is entering the receipt. -->
+        <div id="proof-row" hidden>
+        <label for="proofOfPurchase" id="proof-label">Do you still have proof of purchase?</label>
+        <select id="proofOfPurchase">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-55 (UOI8): Urban Outfitters only, for a store purchase. Starts blank: the answer must be given. -->
+        <div id="uo-receipt" hidden>
+        <label for="uoReceipt">Do you have the store receipt? <span class="muted small">(UO doesn't accept returns without one)</span></label>
+        <select id="uoReceipt">
+          <option value="">Choose…</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-44 (UQI9, UQI11): UNIQLO only. The receipt question is for store purchases; Pay In-Store for online orders. -->
+        <div id="uq-receipt" hidden>
+        <label for="uqReceipt">Which receipt do you have?</label>
+        <select id="uqReceipt">
+          <option value="original">The original receipt (paper or e-receipt)</option>
+          <option value="gift">A gift receipt</option>
+          <option value="none">No receipt</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+        <div id="uq-payinstore" hidden>
+        <label for="uqPayInStore">Did you pay for this online order with Pay In-Store?</label>
+        <select id="uqPayInStore">
+          <option value="no">No (card, PayPal, Klarna or Apple Pay)</option>
+          <option value="yes">Yes, I paid at a UNIQLO store</option>
+        </select>
+        </div>
+
+        <!-- D-63 (GFI5, GFI9): Gap Factory only. Proof starts at "Yes": the shopper is entering the receipt. -->
+        <div id="gf-encore" hidden>
+        <label for="gfEncore">Longer Encore return window for this purchase? <span class="muted small">(you were signed in online or gave your phone number in store)</span></label>
+        <select id="gfEncore">
+          <option value="">Choose…</option>
+          <option value="none">No (not Premier or All-Access, or not signed in)</option>
+          <option value="premier">Encore Premier (45 days for returns)</option>
+          <option value="all_access">Encore All-Access Cardmember (60 days for returns)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+        <div id="gf-proof" hidden>
+        <label for="gfProof">Do you have proof of purchase?</label>
+        <select id="gfProof">
+          <option value="yes">Yes: the receipt, the shipping confirmation email, or the original credit card</option>
+          <option value="phone">Only the Rewards phone number used (in-store purchases)</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <!-- D-57 (FPI8): Free People in-store purchases only. Starts at "Yes": the shopper is entering the receipt. -->
+        <div id="fp-receipt" hidden>
+        <label for="fpReceipt">Do you have the original store sales receipt? <span class="muted small">(Free People store returns need it)</span></label>
+        <select id="fpReceipt">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        </div>
+
+        <span class="label" id="channel-label">Where did you buy it?</span>
+        <div class="choices" role="radiogroup" aria-labelledby="channel-label">
+          <label><input type="radio" name="channel" value="in_store"> <span class="ch-text" data-ch="in_store">In a Gap store</span></label>
+          <label><input type="radio" name="channel" value="online_gap"> <span class="ch-text" data-ch="online_gap">Online, shipped and sold by Gap</span></label>
+          <label id="third-party-choice"><input type="radio" name="channel" value="online_third_party"> <span class="ch-text" data-ch="online_third_party">Online, from a third-party seller or marketplace</span></label>
+        </div>
+
+        <!-- D-30: lululemon only. Matters for items marked Final Sale ("We Made Too Much"), LU-R05 / LU-R09. -->
+        <div id="lulu-member" hidden>
+          <label for="luluMember">lululemon member?</label>
+          <select id="luluMember" aria-describedby="lulu-member-hint">
+            <option value="">Choose…</option>
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+            <option value="unsure">Not sure</option>
+          </select>
+          <p class="small muted" id="lulu-member-hint">Only matters for items marked Final Sale: members can still exchange them in store or return them for a gift card.</p>
+        </div>
+
+        <div id="nike-store" hidden>
+        <label for="nikeStoreType">Which kind of Nike store?</label>
+        <select id="nikeStoreType">
+          <option value="regular">A Nike store (including Nike Factory stores)</option>
+          <option value="clearance">A Nike Clearance store</option>
+        </select>
+        </div>
+
+        <!-- D-56 (AN-R07, ANI11): Anthropologie only, for a store purchase. Home Outlet items are sold as-is and final sale. -->
+        <div id="an-store" hidden>
+        <label for="anStoreType">Which kind of Anthropologie store?</label>
+        <select id="anStoreType">
+          <option value="regular">An Anthropologie store</option>
+          <option value="home_outlet">An Anthropologie Home Outlet</option>
+        </select>
+        </div>
+
+        <div id="store-dates" hidden>
+          <label for="purchaseDate">Purchase date <span class="muted small">(MM/DD/YYYY)</span></label>
+          <input type="text" id="purchaseDate" name="purchaseDate" class="date-text" inputmode="numeric" autocomplete="off">
+          <p class="small field-error" id="purchaseDate-error" role="alert" hidden></p>
+          <label class="inline"><input type="checkbox" id="purchaseDateUnsure"> I can't read it / not sure</label>
+        </div>
+
+        <div id="online-dates" hidden>
+          <!-- D-45 (HMI12): H&M only. A Free In-Store Pickup order counts from the pickup date. -->
+          <div id="hm-fulfillment" hidden>
+          <label for="hmFulfillment">How did you get this H&amp;M online order?</label>
+          <select id="hmFulfillment">
+            <option value="delivery">Delivered to me</option>
+            <option value="pickup">Free In-Store Pickup (picked up in a store)</option>
+          </select>
+          </div>
+          <label for="orderDate">Order date <span class="muted small">(MM/DD/YYYY)</span></label>
+          <input type="text" id="orderDate" name="orderDate" class="date-text" inputmode="numeric" autocomplete="off">
+          <p class="small field-error" id="orderDate-error" role="alert" hidden></p>
+          <p class="small muted" id="pt-order-hint" hidden>Patagonia's one-year mark counts from the order date. Leave it blank if you don't know it.</p>
+          <div id="actual-delivery">
+          <label for="deliveryDate">Delivery date <span class="muted small">(MM/DD/YYYY)</span></label>
+          <input type="text" id="deliveryDate" name="deliveryDate" class="date-text" inputmode="numeric" autocomplete="off">
+          <p class="small field-error" id="deliveryDate-error" role="alert" hidden></p>
+          <label class="inline"><input type="checkbox" id="deliveryDateUnknown"> I don't know the delivery date</label>
+          <!-- D-49 (AEI1, AEI7): American Eagle only. -->
+          <p class="small muted" id="ae-delivery-hint" hidden>Optional for American Eagle: deadlines count from the order date. The delivery date is only used for the holiday rule on orders placed before Oct. 23.</p>
+          </div>
+          <!-- D-46 (ZAI1): Zara counts online returns from the shipment date. Optional: blank = not known. -->
+          <div id="za-shipment" hidden>
+          <label for="shipmentDate">Shipment date (the date of Zara's shipping confirmation email; leave blank if you don't know) <span class="muted small">(MM/DD/YYYY)</span></label>
+          <input type="text" id="shipmentDate" name="shipmentDate" class="date-text" inputmode="numeric" autocomplete="off">
+          <p class="small field-error" id="shipmentDate-error" role="alert" hidden></p>
+          </div>
+          <!-- D-44 (UQI1, UQI2): UNIQLO counts online orders from the shipped date. -->
+          <div id="uq-shipped" hidden>
+          <label for="shippedDate">Shipped date (from your shipping confirmation or Purchase History) <span class="muted small">(MM/DD/YYYY)</span></label>
+          <input type="text" id="shippedDate" name="shippedDate" class="date-text" inputmode="numeric" autocomplete="off">
+          <p class="small field-error" id="shippedDate-error" role="alert" hidden></p>
+          <label class="inline"><input type="checkbox" id="shippedDateUnknown"> I don't know the shipped date</label>
+          </div>
+          <div id="af-estimated" hidden>
+          <label for="estimatedDeliveryDate">Estimated delivery date (from your order confirmation; optional) <span class="muted small">(MM/DD/YYYY or YYYY-MM-DD)</span></label>
+          <input type="text" id="estimatedDeliveryDate" name="estimatedDeliveryDate" class="date-text" inputmode="numeric" autocomplete="off">
+          <p class="small field-error" id="estimatedDeliveryDate-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend>Items</legend>
+        <ol id="items" class="items"></ol>
+        <button type="button" id="add-item" class="secondary">+ Add another item</button>
+      </fieldset>
+
+      <details class="asof">
+        <summary>Check a different date</summary>
+        <label for="asOf">Check as of <span class="muted small">(MM/DD/YYYY)</span></label>
+        <input type="text" id="asOf" name="asOf" class="date-text" inputmode="numeric" autocomplete="off">
+        <p class="small field-error" id="asOf-error" role="alert" hidden></p>
+      </details>
+
+      <p id="form-errors" class="field-error" role="alert" hidden></p>
+      <button type="submit" class="primary">Check my items</button>
+    </form>
+
+    <p id="stale-note" class="notice" role="status" hidden>Your entries changed. Press "Check my items" to see updated results.</p>
+    <section id="results" aria-live="polite" aria-labelledby="results-title" hidden></section>
+    <section id="history" aria-live="polite"></section>
+  </main>
+
+
+  <footer class="foot">
+    <p id="build" class="small">Policy snapshot · December 2026. Confirm current terms with the retailer.</p>
+    <details class="policy-sources">
+      <summary>Store policies and sources</summary>
+      <p>Open a retailer’s U.S. policy in a new tab. Dates show when the links were checked. Retailers make the final decision.</p>
+      <ul id="policy-list"></ul>
+    </details>
+  </footer>
+
+  <template id="item-template">
+    <li class="item">
+      <div class="item-head">
+        <span class="item-num"></span>
+        <button type="button" class="remove link">Remove</button>
+      </div>
+      <label>Item name <input type="text" class="f-name" autocomplete="off"></label>
+      <label>Product SKU (optional) <input type="text" class="f-sku" autocomplete="off" inputmode="text"></label>
+      <div class="gap-only">
+      <label>Category
+        <select class="f-category">
+          <option value="general">Clothing or accessories (general)</option>
+          <option value="swimwear">Swimwear</option>
+          <option value="beauty">Gap Beauty</option>
+          <option value="masks">Face masks</option>
+          <option value="maternity">Maternity</option>
+          <option value="sunglasses">Sunglasses</option>
+          <option value="encore_market">Encore Market</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale" (tag or receipt)?
+        <select class="f-finalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-condition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn and unwashed</option>
+          <option value="worn">Worn or washed</option>
+          <option value="defective">Damaged or defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="lulu-only" hidden>
+      <label>Item type
+        <select class="f-luluType">
+          <option value="general">Clothing or accessories</option>
+          <option value="footwear">Footwear</option>
+          <option value="sale">"We Made Too Much" sale item</option>
+          <option value="gift_card">Gift card</option>
+          <option value="customized">Customized product</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-luluCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn and unwashed</option>
+          <option value="worn">Worn or washed</option>
+          <option value="defective">Damaged or defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Hang tags still attached?
+        <select class="f-luluTags">
+          <option value="">Choose…</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale" on the receipt or order?
+        <select class="f-luluFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="alo-only" hidden>
+      <label>Item type
+        <select class="f-aloType">
+          <option value="">Choose…</option>
+          <option value="general" selected>Clothing or accessories</option>
+          <option value="bag">Bag Collection</option>
+          <option value="sunglasses">ALO Sunglasses</option>
+          <option value="exchange_only">Marked "Exchange Only"</option>
+          <option value="final_sale">Marked "FINAL SALE"</option>
+          <option value="unsure">Clothing or accessories — unsure if marked Final Sale</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-aloCondition">
+          <option value="">Choose…</option>
+          <option value="unused">Unused, original tags attached</option>
+          <option value="used">Used, or tags removed</option>
+          <option value="defective">Damaged or defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Bags and sunglasses only: all original parts included? (bag: packaging, dust bag, crystal, authentication card; sunglasses: the case)
+        <select class="f-aloParts">
+          <option value="">Choose…</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label class="alo-exchange-for" hidden>"Exchange Only" item: exchange for
+        <select class="f-aloExchangeFor">
+          <option value="">Choose…</option>
+          <option value="size">A different size of the same item</option>
+          <option value="different">A different item</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="af-only" hidden>
+      <label>Marked final sale, or a custom or personalized product? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-afFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-afCondition">
+          <option value="">Choose…</option>
+          <option value="original">Original condition</option>
+          <option value="not_original">Worn, washed or not in original condition</option>
+          <option value="defective">Damaged, defective or not as described</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="nike-only" hidden>
+      <label>Item type
+        <select class="f-nikeType">
+          <option value="general">Shoes, clothing or gear</option>
+          <option value="custom_jersey">Custom Jersey By You (soccer)</option>
+          <option value="jewelry">Nike jewelry</option>
+          <option value="lego">Nike x LEGO brick set</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale" on the receipt? <span class="muted small">(a discount alone isn't a label)</span>
+        <select class="f-nikeFinalSale">
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <p class="small muted">Nike’s standard 60-day policy lets you try most shoes, clothing and gear. Jewelry and LEGO sets have specific condition requirements.</p>
+        <div class="nike-condition" hidden>
+      <label>Still meets Nike's condition? (jewelry: unworn, with box, pouch, inserts and tags; LEGO sets: sealed and unopened)
+        <select class="f-nikeCondition">
+          <option value="">Choose…</option>
+          <option value="met">Yes</option>
+          <option value="not_met">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      </div>
+      <div class="hco-only" hidden>
+      <label>Item type
+        <select class="f-hcoType">
+          <option value="general">Clothing or accessories</option>
+          <option value="personal_care">Personal care (perfume, candles…)</option>
+          <option value="dorm_home">Hollister x Target Dorm &amp; Home</option>
+        </select>
+      </label>
+      <label>Marked final sale? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-hcoFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-hcoCondition">
+          <option value="">Choose…</option>
+          <option value="original">Original condition</option>
+          <option value="worn">Worn, washed or tags removed</option>
+          <option value="defective">Damaged, defective or not as described</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="jc-only" hidden>
+      <label>Item type
+        <select class="f-jcType">
+          <option value="general">Clothing, shoes or accessories</option>
+          <option value="swimwear">Swimsuit</option>
+          <option value="fine_jewelry">Fine jewelry</option>
+        </select>
+      </label>
+      <label class="jc-liner" hidden>Is the hygienic liner still in place?
+        <select class="f-jcLiner">
+          <option value="">Choose…</option>
+          <option value="yes">Yes</option>
+          <option value="no">No (removed or missing)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Marked final sale? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-jcFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Monogrammed, personalized, altered, vintage or lingerie?
+        <select class="f-jcExcluded">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-jcCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn and unwashed</option>
+          <option value="worn">Worn, washed or damaged</option>
+          <option value="defective">Defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label class="jc-online-only" hidden>Bought at full price? <span class="muted small">(matters only for an online exchange)</span>
+        <select class="f-jcFullPrice">
+          <option value="">Choose…</option>
+          <option value="yes">Yes</option>
+          <option value="no">No (discounted)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="hm-only" hidden>
+      <label>Item type
+        <select class="f-hmType">
+          <option value="general">Clothing, shoes or accessories</option>
+          <option value="hygiene">Hosiery, underwear (not bras), bodysuit, swimwear without its hygienic seal (not bikini tops), earrings or face mask</option>
+          <option value="preloved">Pre-Loved</option>
+          <option value="gift_card">Gift card</option>
+          <option value="home">H&amp;M HOME</option>
+          <option value="beauty">Beauty or cosmetics</option>
+        </select>
+      </label>
+      <label>From a designer collaboration or special collection? <span class="muted small">(e.g. Elie Saab H&amp;M)</span>
+        <select class="f-hmCollab">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(a discount code or sale price alone isn't final sale)</span>
+        <select class="f-hmFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-hmCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn, with all tags attached</option>
+          <option value="worn">Worn, washed, altered or tags removed</option>
+          <option value="defective">Damaged, defective or wrong item</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <!-- D-45 (HMI3): shown only when a purchase, order or delivery/pickup date falls in a recorded holiday season (November 1 – December 25, 2026). -->
+      <label class="hm-price" hidden>What did you pay? <span class="muted small">(H&amp;M's holiday returns cover full-price items)</span>
+        <select class="f-hmPrice">
+          <option value="">Choose…</option>
+          <option value="full">Full price</option>
+          <option value="markdown">A marked-down sale price</option>
+          <option value="promo">Full price with a discount code or sitewide promotion</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="on-only" hidden>
+      <label>Item type
+        <select class="f-onType">
+          <option value="general">Clothing, shoes or accessories (kids' included)</option>
+          <option value="mask">Face mask</option>
+          <option value="encore_market">Bought in the Encore Market</option>
+          <option value="swimwear">Swimwear</option>
+          <option value="sunglasses">Sunglasses</option>
+          <option value="beauty">Old Navy Beauty Co</option>
+          <option value="kids_guarantee">Kids' Guarantee claim (defect in kids' clothing or shoes)</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-onFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-onCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn and unwashed</option>
+          <option value="worn">Worn or washed</option>
+          <option value="defective">Damaged or defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="ua-only" hidden>
+      <label>Item type
+        <select class="f-uaType">
+          <option value="general">Clothing or accessories</option>
+          <option value="footwear">Shoes</option>
+          <option value="sportsmask">SportsMask or SportsMask Gaiter</option>
+          <option value="warranty_equipment">Headphones, water bottle or other equipment with its own warranty</option>
+        </select>
+      </label>
+      <label>Marked final sale? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-uaFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-uaCondition">
+          <option value="">Choose…</option>
+          <option value="new">New: not worn, used, washed or altered, all tags on (shoes in their original box)</option>
+          <option value="worn">Worn, used, washed, altered or tags removed</option>
+          <option value="defective">Damaged or defective, not worn or used</option>
+          <option value="defective_used">Damaged or defective after wearing or using it</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <!-- D-49 (AEI8–AEI10): American Eagle only. -->
+      <div class="ae-only" hidden>
+      <label>Marked "Final Sale"? <span class="muted small">(a sale or clearance price alone isn't final sale)</span>
+        <select class="f-aeFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition <span class="muted small">(tags aren't required)</span>
+        <select class="f-aeCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn, unwashed and undamaged (liners in place for swimsuits and underwear)</option>
+          <option value="worn">Worn, washed or damaged after purchase, or liner removed</option>
+          <option value="damaged_on_arrival">Damaged when I received it</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="za-only" hidden>
+      <label>Item type
+        <select class="f-zaType">
+          <option value="general">Clothing or shoes</option>
+          <option value="accessory">Accessory (bag, jewelry, belt, hat…)</option>
+          <option value="personalized">Personalized or customized item</option>
+          <option value="special">Swimwear, underwear, fragrance, cosmetics, HOME, pack, magazine or Re{form} item</option>
+          <option value="home_md">Zara Home or Massimo Dutti item bought on zara.com</option>
+        </select>
+      </label>
+      <label class="za-packaging" hidden>Original bag or cardboard intact?
+        <select class="f-zaPackaging">
+          <option value="">Choose…</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Bought on sale (marked-down price)?
+        <select class="f-zaSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-zaCondition">
+          <option value="">Choose…</option>
+          <option value="new">New: unworn, unwashed, unaltered, all labels on</option>
+          <option value="worn">Worn, washed, altered or labels removed</option>
+          <option value="defective">Defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <!-- D-53 (PTI4, PTI5, PTI8): Patagonia only. No final-sale question (PTI7). -->
+      <div class="pt-only" hidden>
+      <label>Item type
+        <select class="f-ptType">
+          <option value="">Choose…</option>
+          <option value="general">New Patagonia clothing or gear (sale items included)</option>
+          <option value="worn_wear">Worn Wear (used) item</option>
+          <option value="provisions">Patagonia Provisions food or drink</option>
+          <option value="wetsuit">Wetsuit</option>
+          <option value="waders">Waders</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-ptCondition">
+          <option value="">Choose…</option>
+          <option value="new">New, with the tags attached</option>
+          <option value="worn">Worn, washed or tags removed</option>
+          <option value="defective">A defect or performance problem (Ironclad Guarantee claim)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <!-- D-48: Madewell only (MWI5, MWI6, MWI8, MWI11). -->
+      <div class="mw-only" hidden>
+      <label>Item type
+        <select class="f-mwType">
+          <option value="general">Clothing, shoes or accessories</option>
+          <option value="swim_intimates:yes">Swimwear, bodysuit or intimates: original tags and protective liner still on</option>
+          <option value="swim_intimates:no">Swimwear, bodysuit or intimates: tags or liner removed</option>
+          <option value="swim_intimates:unsure">Swimwear, bodysuit or intimates: not sure about tags or liner</option>
+          <option value="vintage">Vintage item</option>
+          <option value="beauty">Beauty product</option>
+          <option value="marketplace">Sold and shipped by a Marketplace vendor</option>
+        </select>
+      </label>
+      <label>Final sale, monogrammed or personalized, or altered? <span class="muted small">(a discount alone isn't final sale; hemming counts as altered)</span>
+        <select class="f-mwExclusion">
+          <option value="">Choose…</option>
+          <option value="no">None of these</option>
+          <option value="final_sale">Marked final sale</option>
+          <option value="personalized">Monogrammed or personalized</option>
+          <option value="altered">Altered (for example hemmed)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-mwCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn and unwashed</option>
+          <option value="worn">Worn or washed</option>
+          <option value="damaged">Damaged after purchase</option>
+          <option value="defective">Defective</option>
+          <option value="arrived_damaged">Arrived damaged</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="uq-only" hidden>
+      <label>Item type
+        <select class="f-uqType">
+          <option value="general">Clothing, shoes or accessories</option>
+          <option value="innerwear_opened">Innerwear (underwear, bra): removed from its packaging</option>
+          <option value="innerwear_unopened">Innerwear: still sealed in its packaging</option>
+          <option value="innerwear_unsure">Innerwear: not sure if opened</option>
+          <option value="re_uniqlo">RE.UNIQLO used or repaired item</option>
+          <option value="utme">UTme! custom item</option>
+          <option value="exchanged">An item I got in an exchange</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-uqFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-uqCondition">
+          <option value="">Choose…</option>
+          <option value="new">Brand-new: unused, unwashed, tags and accessories attached</option>
+          <option value="worn">Worn, washed, altered, or missing tags</option>
+          <option value="defective">Arrived defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="ad-only" hidden>
+      <label>Item type
+        <select class="f-adType">
+          <option value="general">Shoes, clothing or accessories</option>
+          <option value="personalized">Personalized or customized item</option>
+          <option value="limited">Limited or hype item (including CONFIRMED app exclusives)</option>
+          <option value="guarantee">Claim under a performance guarantee or trial</option>
+          <option value="defect_claim">Manufacturing-defect (warranty) claim</option>
+        </select>
+      </label>
+      <label>Marked final sale on the product page or receipt? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-adFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-adCondition">
+          <option value="">Choose…</option>
+          <option value="original">Original state and packaging, with tags, shoe box and all parts</option>
+          <option value="not_original">Worn, tags removed, or box, parts or protective lining missing</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <div class="ad-exchange-req" hidden>
+      <label>Already requested an online exchange? Date you requested it <span class="muted small">(optional, MM/DD/YYYY)</span>
+        <input type="text" class="f-adExchangeRequested date-text" inputmode="numeric" autocomplete="off">
+      </label>
+      </div>
+      </div>
+      <!-- D-50 (LVI4, LVI5, LVI7, LVI8): Levi's only. -->
+      <div class="lv-only" hidden>
+      <label>Item type
+        <select class="f-lvType">
+          <option value="general">Clothing or accessories</option>
+          <option value="underwear">Underwear</option>
+          <option value="customized">Customized or embroidered product</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(a discount or clearance price alone isn't Final Sale)</span>
+        <select class="f-lvFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-lvCondition">
+          <option value="">Choose…</option>
+          <option value="new">Unworn, unwashed, unaltered, original tags attached</option>
+          <option value="worn">Worn or washed, tags still attached</option>
+          <option value="no_tags">Tags removed, or altered</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Any problem with the item?
+        <select class="f-lvIssue">
+          <option value="none">No problem</option>
+          <option value="defective">Defective (for example stitching, zipper or button)</option>
+          <option value="damaged_wrong">Arrived damaged, or the wrong item was sent</option>
+        </select>
+      </label>
+      <label class="lv-sale" hidden>Bought on sale? <span class="muted small">(Levi's takes sale items back only with a receipt)</span>
+        <select class="f-lvSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="gf-only" hidden>
+      <label>Item type
+        <select class="f-gfType">
+          <option value="general">Clothing, shoes or accessories</option>
+          <option value="maternity">Maternity</option>
+          <option value="mail_only">Marked "mail only"</option>
+          <option value="mask">Face mask</option>
+          <option value="encore_market">Bought in the Encore Market</option>
+          <option value="swimwear">Swimwear</option>
+          <option value="sunglasses">Sunglasses</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-gfFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-gfCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn and unwashed</option>
+          <option value="worn">Worn or washed</option>
+          <option value="defective">Damaged or defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <!-- D-60 (VUI5, VUI6, VUI7): Vuori only. -->
+      <div class="th-only" hidden>
+        <label>Item category<select class="f-thType"><option value="">Choose...</option><option value="apparel">Apparel</option><option value="footwear">Footwear</option><option value="other">Other merchandise</option></select></label>
+        <label>Unworn with required tags or shoebox?<select class="f-thCondition"><option value="">Choose...</option><option value="meets">Yes</option><option value="fails">No</option><option value="unknown">Not sure</option></select></label>
+        <label>Marked Final Sale?<select class="f-thFinalSale"><option value="">Choose...</option><option value="no">No</option><option value="yes">Yes</option><option value="unknown">Not sure</option></select></label>
+      </div>
+      <div class="rl-only" hidden>
+        <label>Item category<select class="f-rlType"><option value="">Choose...</option><option value="ordinary">Ordinary merchandise</option><option value="watch">Watch or fine jewelry</option><option value="limited">Limited-edition style</option><option value="excluded">Personalized, gift box, coffee, lighting, furniture or rug</option></select></label>
+        <label>New with original tags and required packaging?<select class="f-rlCondition"><option value="">Choose...</option><option value="meets">Yes</option><option value="fails">No</option><option value="unknown">Not sure</option></select></label>
+        <label>What exchange would you like?<select class="f-rlExchange"><option value="">Choose...</option><option value="same">Same item and price in a different size or color</option><option value="different">Different item or price</option><option value="unknown">Not sure</option></select></label>
+        <label>Already initiated this exchange?<select class="f-rlInitiated"><option value="">Choose...</option><option value="no">No</option><option value="yes">Yes</option></select></label>
+      </div>
+      <div class="tn-only" hidden>
+        <label>Has this item been washed or altered?<select class="f-tnWashed"><option value="">Choose...</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select></label>
+        <label>Has it been used or field-tested?<select class="f-tnUsed"><option value="">Choose...</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select></label>
+        <label>Is it marked Final Sale?<select class="f-tnFinalSale"><option value="">Choose...</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select></label>
+        <label>Does it have a suspected manufacturing defect?<select class="f-tnDefective"><option value="">Choose...</option><option value="yes">Yes</option><option value="no">No</option><option value="unsure">Not sure</option></select></label>
+      </div>
+      <div class="lands-only" hidden>
+        <label>What type of item is it?
+          <select class="f-landsType">
+            <option value="">Choose…</option>
+            <option value="ordinary">Regular Lands' End merchandise</option>
+            <option value="logo_uniform">School uniform with a school logo</option>
+            <option value="plain_uniform">School uniform without a logo</option>
+            <option value="hemmed">Hemmed only</option>
+            <option value="personalized">Personalized or monogrammed</option>
+            <option value="outlet">Outlet or retail Last Chance</option>
+            <option value="other_brand">Other brand or category</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </label>
+        <label>Is the item marked Final Sale?
+          <select class="f-landsFinalSale">
+            <option value="">Choose…</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </label>
+        <label>Which proof of purchase is available?
+          <select class="f-landsProof">
+            <option value="">Choose…</option>
+            <option value="receipt">I have proof</option>
+            <option value="located">Lands' End located it</option>
+            <option value="pending">Lookup still needed</option>
+            <option value="none">Neither of us could locate proof</option>
+          </select>
+        </label>
+        <label class="lands-carry" hidden>What is the condition of the carry-out item?
+          <select class="f-landsCondition">
+            <option value="">Choose…</option>
+            <option value="sellable">Sellable, unwashed, unworn and smoke-free</option>
+            <option value="unsellable">Washed, worn, smoke-damaged or otherwise unsellable</option>
+            <option value="unknown">Not sure</option>
+          </select>
+        </label>
+        <label>Which refund would you prefer if available?
+          <select class="f-landsRefund">
+            <option value="">Choose…</option>
+            <option value="original">Original payment when available</option>
+            <option value="credit">Choose merchandise credit</option>
+          </select>
+        </label>
+      </div>
+      <div class="rf-only" hidden>
+        <label>Item category<select class="f-rf-category"><option value="">Choose…</option><option value="ordinary">Clothing, shoes or accessories</option><option value="excluded">Apothecary, lingerie, hosiery or vintage</option><option value="unknown">Not sure</option></select></label>
+        <label>Condition and packaging<select class="f-rf-condition"><option value="">Choose…</option><option value="good">Unworn and unwashed, with tags and any required box or dust bag</option><option value="used">Used, washed, or missing a required tag or box</option><option value="defect">Arrived wrong, damaged or defective</option><option value="unknown">Not sure</option></select></label>
+        <label>Final sale marking<select class="f-rf-sale"><option value="">Choose…</option><option value="ordinary">No final-sale exclusion</option><option value="final">Final Sale</option><option value="unknown">Not sure</option></select></label>
+        <label>Exchange request<select class="f-rf-swap"><option value="">Choose…</option><option value="size">First exchange for another size or color of the same style in the continental U.S.</option><option value="already">Item has already been exchanged</option><option value="other">Different style</option><option value="outside">Shipped outside the continental U.S.</option><option value="unknown">Not sure</option></select></label>
+        <label>Delivery date for this item if it arrived separately (optional)<input type="date" class="f-rf-delivery"></label>
+      </div>
+      <div class="r5-only" hidden>
+<label>Item eligibility<select class="f-r5-state">
+<option value="">Choose…</option>
+<option data-factory-state value="defect" hidden>Damaged or defective, ordinary merchandise</option>
+<option data-factory-state value="market" hidden>Encore Market purchase</option>
+<option data-factory-state value="conflict" hidden>Damaged or defective and marked final sale or Encore Market</option>
+<option value="standard">Standard eligible item in required condition with tags and packaging</option>
+<option value="final">Marked final sale</option>
+<option value="unknown">Special category, damaged, or unsure</option>
+</select>
+</label>
+<label>Proof of purchase<select class="f-r5-proof">
+<option value="">Choose…</option>
+<option value="original">Original proof of purchase</option>
+<option value="gift">Gift receipt</option>
+<option value="none">No proof</option>
+<option value="unknown">Unsure</option>
+</select>
+</label>
+<label>Return or exchange location<select class="f-r5-route">
+<option value="">Choose…</option>
+<option value="store">Participating brand store</option>
+<option value="mail">By mail</option>
+<option data-pacsun-route value="bar" hidden>Happy Returns Bar</option>
+<option value="other">Another retailer or excluded location</option>
+</select>
+</label>
+<div class="round6-category" data-r5-special="round6" hidden>
+<label>Item or purchase details<select class="f-r6-category"></select></label>
+<label class="r6-date-label" hidden>Event date<input type="date"></label>
+</div>
+<div class="kohls-fulfillment" hidden>
+<label>Online fulfillment<select class="f-kohls-fulfillment"><option value="">Choose…</option><option value="ship">Shipped to customer</option><option value="pickup">Store pickup</option><option value="unknown">Unsure</option></select></label>
+<label class="kohls-ready" hidden>Ready-for-pickup date<input type="date"></label>
+</div>
+<div data-r5-special="skims" hidden>
+<label>Collection<select class="f-r5-special">
+<option value="">Choose…</option>
+<option value="ordinary">Standard collection</option>
+<option value="collab">Collaboration</option>
+<option value="email">Standard collection, email linked at store purchase</option>
+<option value="unsure">Unsure</option>
+</select>
+</label>
+</div>
+<div data-r5-special="aerie" hidden><label>Order status<select class="f-r5-special"><option value="">Choose…</option><option value="ordinary">Store purchase or entire online order shipped</option><option value="pending">Online order only partly shipped or pending</option><option value="unsure">Unsure</option></select></label></div>
+<div data-r5-special="fabletics" hidden>
+<label>Which applies?<select class="f-r5-special">
+<option value="">Choose…</option>
+<option value="ordinary">None of these</option>
+<option value="inseam">Short or Tall bottoms</option>
+<option value="points">Redeemed with loyalty points</option>
+<option value="scrubs">Custom-embroidered scrubs</option>
+<option value="unsure">Unsure</option>
+</select>
+</label>
+</div>
+<div data-r5-special="banana-republic-factory" hidden>
+<label>Which applies?<select class="f-r5-special">
+<option value="">Choose…</option>
+<option value="ordinary">Standard window, or membership not linked at purchase</option>
+<option value="premier">Encore Premier</option>
+<option value="allAccess">All-Access Cardmember (signed in online or provided phone in store)</option>
+<option value="unsure">Unsure</option>
+</select>
+</label>
+</div>
+<div data-r5-special="lucky-brand" hidden>
+<label>Which applies?<select class="f-r5-special">
+<option value="">Choose…</option>
+<option value="ordinary">None of these</option>
+<option value="mailOnly">Online-only return or third-party payment</option>
+<option value="unsure">Unsure</option>
+</select>
+</label>
+</div>
+<div data-r5-special="loft" hidden>
+<label>Which applies?<select class="f-r5-special">
+<option value="">Choose…</option>
+<option value="ordinary">None of these</option>
+<option value="mailOnly">Online collection excluded from store returns</option>
+<option value="unsure">Unsure</option>
+</select>
+</label>
+</div>
+<div data-r5-special="ann-taylor" hidden>
+<label>Which applies?<select class="f-r5-special">
+<option value="">Choose…</option>
+<option value="ordinary">None of these</option>
+<option value="mailOnly">Online collection excluded from store returns</option>
+<option value="unsure">Unsure</option>
+</select>
+</label>
+</div>
+<div data-r5-special="jcrew-factory" hidden>
+<label>Which applies?<select class="f-r5-special">
+<option value="">Choose…</option>
+<option value="ordinary">None of these</option>
+<option value="cashMissing">Store cash purchase missing original receipt or government ID</option>
+<option value="unsure">Unsure</option>
+</select>
+</label>
+</div>
+</div>
+<div class="qc-only" hidden>
+        <label>Item category<select class="f-qc-category"><option value="">Choose…</option><option value="ordinary">Clothing or accessories</option><option value="bedding">Bedding</option><option value="ring">Engagement ring</option><option value="stocked">Stocked furniture</option><option value="custom">Made-to-order furniture</option><option value="art">Wall art</option><option value="decor">Holiday decor</option><option value="excluded">Gold bars, caviar or wine</option><option value="other">Other specialty category</option><option value="unknown">Not sure</option></select></label>
+        <label>Condition and packaging<select class="f-qc-condition"><option value="">Choose…</option><option value="good">Original condition, tags and required packaging included</option><option value="used">Used or washed</option><option value="defect">Arrived wrong, damaged or defective</option><option value="unknown">Not sure</option></select></label>
+        <label>Final sale marking<select class="f-qc-sale"><option value="">Choose…</option><option value="ordinary">No final-sale exclusion</option><option value="final">Final Sale, customized, limited edition or private label</option><option value="unknown">Not sure</option></select></label>
+        <label>Original payment<select class="f-qc-payment"><option value="">Choose…</option><option value="card">Credit or debit card</option><option value="paypal">PayPal or Klarna</option><option value="afterpay">Afterpay or Affirm</option><option value="amazon">Amazon Pay</option><option value="credit">Gift card or store credit</option><option value="split">Split tender including credit</option><option value="unknown">Not sure</option></select></label>
+        <label>Delivery date for this item if it arrived separately (optional)<input type="date" class="f-qc-delivery"></label>
+      </div>
+      <div class="gs-only" hidden>
+        <label data-online-only>Item type
+          <select class="f-gsType">
+            <option value="">Choose…</option>
+            <option value="general">General merchandise</option>
+            <option value="kids">GUESS Kids</option>
+            <option value="swim_intact">Swimwear with original liner</option>
+            <option value="swim_missing">Swimwear without its liner</option>
+            <option value="swim_unknown">Swimwear, liner status unknown</option>
+            <option value="gift_card">Gift card itself</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <label data-online-only>Condition and packaging
+          <select class="f-gsCondition">
+            <option value="">Choose…</option>
+            <option value="original">Unworn and unwashed, original packaging and labels</option>
+            <option value="defective">Defective, original packaging and labels</option>
+            <option value="worn">Worn or washed, no defect</option>
+            <option value="missing_packaging">Original packaging or labels missing</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <label data-online-only>Marked Final Sale?
+          <select class="f-gsFinalSale">
+            <option value="">Choose…</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <label data-online-only>Payment method
+          <select class="f-gsPayment">
+            <option value="">Choose…</option>
+            <option value="original">Original payment other than a GUESS gift card</option>
+            <option value="credit">GUESS gift card</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <label data-online-only>What proof do you have?
+          <select class="f-gsProof">
+            <option value="">Choose…</option>
+            <option value="invoice">Invoice or delivery slip</option>
+            <option value="qr">Shipment confirmation QR code only</option>
+            <option value="unsure">Missing or unsure</option>
+          </select>
+        </label>
+        <label>How will you return or exchange it?
+          <select class="f-gsRoute">
+            <option value="">Choose…</option>
+            <option value="mail">By mail or courier</option>
+            <option value="store">At a GUESS store</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+      </div>
+      <div class="ck-only" hidden>
+        <label data-online-only>Item type
+          <select class="f-ckType">
+            <option value="">Choose…</option>
+            <option value="apparel">Apparel or accessories</option>
+            <option value="other">Other merchandise</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <label data-online-only>Condition and tags
+          <select class="f-ckCondition">
+            <option value="">Choose…</option>
+            <option value="original">Unworn with tags attached</option>
+            <option value="worn">Worn</option>
+            <option value="tags_missing">Tags removed</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <label data-online-only>What proof do you have?
+          <select class="f-ckProof">
+            <option value="">Choose…</option>
+            <option value="slip">Return slip, available from Start A Return</option>
+            <option value="details">Alternative order, payment and contact details for a mailed return</option>
+            <option value="unsure">Missing or unsure</option>
+          </select>
+        </label>
+        <label data-online-only>How will you return it?
+          <select class="f-ckRoute">
+            <option value="">Choose…</option>
+            <option value="mail">By mail to the warehouse</option>
+            <option value="store">Calvin Klein retail or company store, outside Soho</option>
+            <option value="soho">Calvin Klein Soho</option>
+            <option value="unsure">Not sure</option>
+          </select>
+        </label>
+      </div>
+      <div class="ev-only" hidden>
+        <label>Item type
+          <select class="f-evType">
+          <option value="">Choose…</option>
+          <option value="general">Clothing, shoes or accessories</option>
+          <option value="underwear">Underwear (tops or bottoms)</option>
+          <option value="gift_card">Gift card</option>
+          <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <div class="ev-packaging" hidden><label>Still in its original, unopened packaging?
+          <select class="f-evPackaging">
+          <option value="">Choose…</option>
+          <option value="sealed">Yes</option>
+          <option value="opened">Opened or outside its packaging</option>
+          <option value="unsure">Not sure</option>
+          </select>
+        </label></div>
+        <label>Marked Final Sale?
+          <select class="f-evFinalSale">
+          <option value="">Choose…</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <label>What condition is the item in?
+          <select class="f-evCondition">
+          <option value="">Choose…</option>
+          <option value="original">Unworn, unwashed and unaltered, with tags and packaging</option>
+          <option value="worn">Worn, washed or altered</option>
+          <option value="missing_tags">Missing tags or original packaging</option>
+          <option value="unsure">Not sure</option>
+          </select>
+        </label>
+        <label>Defective or damaged?
+          <select class="f-evDefect">
+          <option value="">Choose…</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+          <option value="unsure">Not sure</option>
+          </select>
+        </label>
+      </div>
+      <div class="bean-only" hidden>
+<label>Purchase location<select class="f-beanStore"><option value="">Choose an answer</option><option value="regular">Regular direct U.S. purchase</option><option value="outlet">Regular L.L.Bean outlet</option><option value="partner">Retail partner or another seller</option><option value="clearance">Clearance Center</option><option value="special">Mobile kiosk, furniture or special service</option><option value="unknown">Not sure</option></select></label>
+<label>Proof of purchase<select class="f-beanProof"><option value="">Choose an answer</option><option value="yes">Receipt, order email or gift receipt</option><option value="lookup">Order confirmed through account lookup</option><option value="unknown">Proof missing or lookup pending</option></select></label>
+<label>Item condition<select class="f-beanCondition"><option value="">Choose an answer</option><option value="ordinary">In good condition with intact label</option><option value="worn_once">Worn without excessive wear</option><option value="accident">Accidental damage, misuse or improper care</option><option value="worn">Excessive wear</option><option value="label">Missing or defaced label</option><option value="dirty">Soiled or contaminated</option><option value="disaster">Lost or damaged in a natural disaster</option><option value="unknown">Not sure</option></select></label>
+<label>Reason for return or exchange<select class="f-beanReason"><option value="">Choose an answer</option><option value="fit">Unsatisfied with fit, style or performance</option><option value="defect">Suspected defect in material or workmanship</option><option value="personal">Personal reason unrelated to product satisfaction</option><option value="unknown">Not sure</option></select></label>
+<label>Refund or gift status<select class="f-beanPayment"><option value="">Choose an answer</option><option value="card">Ordinary card or original tender</option><option value="gift">I received this item as a gift</option><option value="gift_card">Paid with a gift card</option><option value="bucks">Paid entirely with Bean Bucks</option><option value="paypal">Paid with PayPal</option><option value="unknown">Other, mixed or unknown payment</option></select></label>
+<label class="bean-route" hidden>PayPal return method<select class="f-beanRoute"><option value="">Choose an answer</option><option value="mail">By mail</option><option value="store">In a store</option><option value="unknown">Undecided</option></select></label>
+</div>
+      <div class="co-only" hidden>
+<label>Item condition and packaging
+  <select class="f-coCondition">
+    <option value="">Choose…</option>
+    <option value="original">Original condition, tags attached and shoe box intact if applicable</option>
+    <option value="tag_removed">New apparel, hang tag removed</option>
+    <option value="no_box">Footwear without the original box in new condition</option>
+    <option value="worn">Worn or used</option>
+    <option value="damaged">Arrived damaged</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label>
+</div>
+      <div class="ex-only" hidden>
+<label>Item or sale marking
+  <select class="f-exLabel">
+    <option value="">Choose…</option>
+    <option value="ordinary">Regular item without these exclusions</option>
+    <option value="clearance">Marked clearance</option>
+    <option value="97">Price ends in .97</option>
+    <option value="face">Face covering</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label>
+<label>Condition of the merchandise
+  <select class="f-exCondition">
+    <option value="">Choose…</option>
+    <option value="original">Original, unworn and unwashed</option>
+    <option value="worn">Used or washed without a defect</option>
+    <option value="defective">Defective</option>
+    <option value="unsure">Not sure</option>
+  </select>
+</label>
+</div>
+      <div class="ar-only" hidden>
+<label>Item type<select class="f-arType"><option value="">Choose…</option><option value="general">Clothing or accessories</option><option value="swim">Swimwear</option><option value="shoes">Shoes</option><option value="intimates">Intimates or shapewear</option><option value="hosiery">Hosiery</option><option value="personalized">Super Puff Personalized</option><option value="gift_card">Gift card</option><option value="unsure">Not sure</option></select></label>
+<label>Price status<select class="f-arPrice"><option value="">Choose…</option><option value="regular">Regular price</option><option value="under50">Sale, under 50% off</option><option value="final">50% off or more, or marked Final Sale</option><option value="unsure">Not sure</option></select></label>
+<label>Item condition<select class="f-arCondition"><option value="">Choose…</option><option value="original">Unworn and unwashed, tags and required liner or box intact</option><option value="worn">Worn, washed or missing tags, liner or box</option><option value="defective">Damaged, defective or misdescribed</option><option value="unsure">Not sure</option></select></label></div>
+      <div class="vu-only" hidden>
+      <label>Marked "Final Sale"? <span class="muted small">(a discount alone isn't Final Sale)</span>
+        <select class="f-vuFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-vuCondition">
+          <option value="">Choose…</option>
+          <option value="original">Original condition (unworn, unwashed)</option>
+          <option value="worn">Worn, washed or tags removed</option>
+          <option value="defective">Defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="at-only" hidden>
+      <label>Item type
+        <select class="f-atType">
+          <option value="general">Clothing, shoes or accessories</option>
+          <option value="mask">Face mask</option>
+          <option value="encore_market">Bought in the Encore Market</option>
+          <option value="swimwear">Swimwear</option>
+          <option value="sunglasses">Sunglasses</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-atFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-atCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn and unwashed</option>
+          <option value="worn">Worn or washed</option>
+          <option value="defective">Damaged or defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <div class="at-guarantee" hidden>
+      <label>Returning it because it didn't perform? <span class="muted small">(Athleta's Give-it-a-Workout Guarantee)</span>
+        <select class="f-atGuarantee">
+          <option value="">Choose…</option>
+          <option value="yes">Yes, it didn't perform</option>
+          <option value="no">No, another reason</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      </div>
+      <!-- D-55 (UOI6, UOI7, UOI9): Urban Outfitters only. Final sale and condition start blank, scanned rows included. -->
+      <div class="uo-only" hidden>
+      <label>Item type
+        <select class="f-uoType">
+          <option value="general">Clothing, shoes, accessories or home (not furniture)</option>
+          <option value="mrkt">UO MRKT item (sold by a UO MRKT seller)</option>
+          <option value="furniture">Furniture</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(for example an extra discount on a sale item, or a sale price ending in .95; a regular price ending in .95 or an ordinary discount alone isn't Final Sale)</span>
+        <select class="f-uoFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-uoCondition">
+          <option value="">Choose…</option>
+          <option value="unused">Unused</option>
+          <option value="used">Used</option>
+          <option value="defective">Damaged or defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <div class="fp-only" hidden>
+      <label>Item type
+        <select class="f-fpType">
+          <option value="general">Clothing, shoes or accessories</option>
+          <option value="vintage">Vintage Loves or Vintage Revival</option>
+          <option value="nuuly_resale">Nuuly Resale</option>
+          <option value="fp_mart">FP Mart (independent seller)</option>
+          <option value="beauty">Beauty &amp; Wellness</option>
+          <option value="swimwear">Swimwear</option>
+          <option value="intimates">Intimates</option>
+          <option value="furniture">Furniture or oversized item</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(a sale price ending in .95 alone isn't final sale)</span>
+        <select class="f-fpFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-fpCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn and unwashed</option>
+          <option value="worn">Worn or washed</option>
+          <option value="defective">Defective</option>
+          <option value="shipping_issue">Online order arrived damaged, missing or wrong (shipping claim)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+      <!-- D-56: Anthropologie only (ANI5, ANI6, ANI7, ANI11). Final Sale and condition start blank, scanned rows included. -->
+      <div class="an-only" hidden>
+      <label>Item type
+        <select class="f-anType">
+          <option value="general">Clothing, shoes, accessories, beauty or home</option>
+          <option value="excluded">Fine jewelry, packaged food, a menstrual cup, a sexual-wellness personal device, or a live plant</option>
+          <option value="furniture">An Unlimited Furniture Delivery item</option>
+          <option value="wedding">A wedding gown or bridal set</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(a sale price or a price ending in $.95 alone isn't Final Sale)</span>
+        <select class="f-anFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Unworn, unwashed and unaltered, with all tags attached?
+        <select class="f-anCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Yes</option>
+          <option value="worn">No (worn, washed, altered, or tags removed)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Any problem with the item?
+        <select class="f-anIssue">
+          <option value="none">No problem</option>
+          <option value="defective">Defective</option>
+          <option value="arrived">Arrived damaged, or an item was missing or wrong</option>
+        </select>
+      </label>
+      </div>
+      <div class="br-only" hidden>
+      <label>Item type
+        <select class="f-brType">
+          <option value="general">Clothing, shoes or accessories</option>
+          <option value="mask">Face mask</option>
+          <option value="encore_market">Bought in the Encore Market</option>
+          <option value="swimwear">Swimwear</option>
+          <option value="sunglasses">Sunglasses</option>
+        </select>
+      </label>
+      <label>Marked "Final Sale"? <span class="muted small">(a discount alone isn't final sale)</span>
+        <select class="f-brFinalSale">
+          <option value="">Choose…</option>
+          <option value="no">No</option>
+          <option value="yes">Yes</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      <label>Condition
+        <select class="f-brCondition">
+          <option value="">Choose…</option>
+          <option value="unworn">Unworn and unwashed</option>
+          <option value="worn">Worn or washed</option>
+          <option value="defective">Damaged or defective</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </label>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

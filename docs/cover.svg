@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-labelledby="title desc">
+<title id="title">Return Window</title>
+<desc id="desc">A return receipt and calendar for April 30. Check deadlines at 100 U.S. stores.</desc>
+<defs>
+ <linearGradient id="paper" x1="0" x2="1" y1="0.5" y2="0.4"><stop stop-color="#e0f0e5"/><stop offset=".55" stop-color="#fbf8ed"/><stop offset="1" stop-color="#ffeac9"/></linearGradient>
+ <clipPath id="edges"><rect width="1280" height="460" rx="32"/></clipPath>
+</defs>
+<g clip-path="url(#edges)" font-family="DejaVu Sans, sans-serif" fill="#143e35">
+<rect width="1280" height="460" fill="url(#paper)"/>
+<path d="M722 470Q758 233 1112 314T1430 45" fill="none" stroke="#f5bc75" stroke-width="2.5" stroke-dasharray="9 11"/>
+<g transform="translate(71 77)">
+ <path d="M0 7Q0 0 7 0H38Q45 0 45 7V51L37 46L30 51L22 46L15 51L8 46L0 51Z" fill="#216454"/>
+ <path d="M19 11L10 20L19 29M11 20H25A8 8 0 0 1 25 36H21" stroke="#fff" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+ <text x="63" y="32" font-size="18" font-weight="bold" letter-spacing="3">100 U.S. STORES</text>
+</g>
+<text x="64" y="242" font-family="DejaVu Serif, serif" font-weight="bold" font-size="78" letter-spacing="-4.7">Return Window</text>
+<text x="72" y="305" font-size="29" letter-spacing="-.8">Can you still take it back?</text>
+<text x="72" y="349" font-size="29" letter-spacing="-.8">Check the date. Save a reminder.</text>
+<g transform="translate(838 51) rotate(-12 98 154)">
+ <path fill="#d4c9ad" opacity=".55" transform="translate(2 10)" d="M0 0H211V323L0 323Z"/>
+ <path fill="#fffefa" stroke="#dedac9" d="M0 0H211V330L196 320L181 330L166 320L151 330L136 320L121 330L106 320L91 330L76 320L61 330L46 320L31 330L16 320L0 330Z"/>
+ <text x="27" y="49" font-size="19" font-weight="bold" letter-spacing="4">RECEIPT</text>
+ <path d="M26 73H186M26 216H185" stroke="#87a89b" stroke-width="2" stroke-dasharray="4 5"/>
+ <path d="M29 100H108M160 100H181M29 129H87M160 129H181M29 158H95M160 158H181M29 187H115" fill="none" stroke="#bdd4c8" stroke-width="9" stroke-linecap="round"/>
+ <path d="M29 251V291M37 251V291M42 251V291M52 251V291M61 251V291M66 251V291M72 251V291M79 251V291M89 251V291M108 251V291M117 251V291M134 251V291M140 251V291M146 251V291M152 251V291" stroke="#346656" stroke-width="3"/>
+</g>
+<g transform="translate(938 131) rotate(8 119 120)">
+ <rect y="11" width="235" height="234" rx="26" fill="#d9b17d"/>
+ <rect width="235" height="234" rx="26" fill="#fffefa"/>
+ <path d="M0 26Q0 0 26 0H209Q235 0 235 26V69H0Z" fill="#1e695b"/>
+ <path d="M44 -9V16M191 -9V16" stroke="#153b34" stroke-width="13" stroke-linecap="round"/>
+ <text x="118" y="50" text-anchor="middle" font-size="21" letter-spacing="4" font-weight="bold" fill="white">APRIL</text>
+ <text x="117" y="179" font-size="114" letter-spacing="-7" text-anchor="middle" font-family="DejaVu Serif, serif" font-weight="bold">30</text>
+ <path d="M57 201Q113 190 176 199" stroke="#ee9069" stroke-width="7" stroke-linecap="round" fill="none"/>
+</g>
+<path d="M1173 51Q1176 80 1204 84Q1177 87 1173 116Q1168 87 1141 84Q1168 80 1173 51" fill="#db7b55"/>
+<path d="M765 321Q768 344 791 347Q768 350 765 373Q761 350 739 347Q761 344 765 321" fill="#388576"/>
+</g></svg>

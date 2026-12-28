@@ -1,0 +1,9 @@
+{
+  "_note": "Fictional mocked answer from a store that isn't in the app's directory (\"Fictional Outfitters\"): the store reminder opens with OK only.",
+  "document_type": "store_receipt",
+  "store_name": "FICTIONAL OUTFITTERS", "store_source_text": "FICTIONAL OUTFITTERS",
+  "items": [ { "printed_name": "CANVAS TOTE", "final_sale_label": null, "exchange_only_label": null, "page": 1, "row_detail": "22.00" } ],
+  "purchase_date": "2026-11-20", "purchase_date_source_text": "DATE 11/20/2026",
+  "order_date": null, "order_date_source_text": null,
+  "delivery_date": null, "delivery_date_source_text": null
+}

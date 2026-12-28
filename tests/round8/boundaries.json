@@ -1,0 +1,591 @@
+[
+  {
+    "store": "new-balance",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "puma",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "reebok",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "arcteryx",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "jjill",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "vineyard-vines",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "brooks-brothers",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "duluth-trading",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2027-03-01",
+    "exchange": "eligible",
+    "exchangeDeadline": "2027-03-01"
+  },
+  {
+    "store": "spanx",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-03-31"
+  },
+  {
+    "store": "carhartt",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-08-28",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "vans",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "timberland",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "sorel",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "rei",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-05-30",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "dicks-sporting-goods",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-05-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "foot-locker",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "skechers",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "crocs",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "dr-martens",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store",
+      "purchaseDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "boden",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "reebok",
+    "asOf": "2027-01-18",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-12-31",
+      "deliveryDate": "2027-01-05"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-18",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "reebok",
+    "asOf": "2027-01-19",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-12-31",
+      "deliveryDate": "2027-01-05"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "boden",
+    "asOf": "2026-04-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "arcteryx",
+    "asOf": "2026-12-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-05",
+      "deliveryDate": "2026-11-10"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-24",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "puma",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "launch"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-16",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "skechers",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store",
+      "special": "pickup"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "new-balance",
+    "asOf": "2026-11-06",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-03",
+      "shippedDate": "2026-11-05",
+      "deliveryDate": "2026-11-06"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-04",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "reebok",
+    "asOf": "2026-03-12",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "special": "instant",
+      "route": "mail",
+      "eventDate": "2026-03-05"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-12",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "reebok",
+    "asOf": "2026-04-02",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "special": "label",
+      "route": "mail",
+      "eventDate": "2026-03-05"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "reebok",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "special": "shoe",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-03-31"
+  },
+  {
+    "store": "vineyard-vines",
+    "asOf": "2026-05-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "crocs",
+    "asOf": "2026-03-05",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-05"
+    },
+    "item": {
+      "special": "fault",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-04",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-04"
+  },
+  {
+    "store": "dr-martens",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "ordinary"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  }
+]

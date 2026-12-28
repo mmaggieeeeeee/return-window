@@ -1,0 +1,16 @@
+{
+  "name": "return-window",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Local return and exchange deadline tracker for 100 U.S. retailers.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "portable": "node scripts/portable.mjs"
+  }
+}

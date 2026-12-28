@@ -1,0 +1,13 @@
+# Credentials and app state
+.env
+.env.*
+!.env.example
+.private/
+*.sqlite*
+*.db*
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
+__pycache__/
+test-results/

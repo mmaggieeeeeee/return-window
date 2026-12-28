@@ -1,0 +1,790 @@
+[
+  {
+    "store": "carters",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-05-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "hanna-andersson",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bonobos",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-05-30"
+  },
+  {
+    "store": "torrid",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "lane-bryant",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-15"
+  },
+  {
+    "store": "eddie-bauer",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "chicos",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "white-house-black-market",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "soma",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "kohls",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-05-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-05-30"
+  },
+  {
+    "store": "carters",
+    "asOf": "2026-05-30",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-05-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "carters",
+    "asOf": "2026-05-31",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "carters",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "hanna-andersson",
+    "asOf": "2026-04-30",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "hanna-andersson",
+    "asOf": "2026-05-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "hanna-andersson",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bonobos",
+    "asOf": "2026-04-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-05-30"
+  },
+  {
+    "store": "bonobos",
+    "asOf": "2026-04-16",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-05-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-05-30"
+  },
+  {
+    "store": "bonobos",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store",
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "torrid",
+    "asOf": "2026-04-30",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "torrid",
+    "asOf": "2026-05-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "torrid",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "proof": "none"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "lane-bryant",
+    "asOf": "2026-04-15",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-15"
+  },
+  {
+    "store": "lane-bryant",
+    "asOf": "2026-04-16",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "lane-bryant",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "eddie-bauer",
+    "asOf": "2026-03-31",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "eddie-bauer",
+    "asOf": "2026-04-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "eddie-bauer",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "chicos",
+    "asOf": "2026-04-30",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "chicos",
+    "asOf": "2026-05-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "chicos",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "white-house-black-market",
+    "asOf": "2026-04-30",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "white-house-black-market",
+    "asOf": "2026-05-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "white-house-black-market",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "soma",
+    "asOf": "2026-04-30",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "soma",
+    "asOf": "2026-05-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "soma",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "kohls",
+    "asOf": "2026-05-30",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-05-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-05-30"
+  },
+  {
+    "store": "kohls",
+    "asOf": "2026-05-31",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "kohls",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bonobos",
+    "asOf": "2026-05-31",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "torrid",
+    "asOf": "2026-03-05",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "lane-bryant",
+    "asOf": "2026-04-30",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "special": "member"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "hanna-andersson",
+    "asOf": "2027-01-30",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-30",
+      "shippedDate": null,
+      "deliveryDate": null
+    },
+    "item": {
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "kohls",
+    "asOf": "2027-01-31",
+    "receipt": {
+      "channel": "in_store",
+      "purchaseDate": "2026-10-30"
+    },
+    "item": {
+      "route": "store",
+      "special": "sephora"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-31",
+    "exchange": "eligible",
+    "exchangeDeadline": "2027-01-31"
+  },
+  {
+    "store": "kohls",
+    "asOf": "2026-12-01",
+    "receipt": {
+      "channel": "in_store",
+      "purchaseDate": "2026-12-01"
+    },
+    "item": {
+      "route": "store",
+      "special": "card"
+    },
+    "result": "eligible",
+    "deadline": "2027-03-31",
+    "exchange": "eligible",
+    "exchangeDeadline": "2027-03-31"
+  },
+  {
+    "store": "kohls",
+    "asOf": "2026-03-10",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store",
+      "fulfillment": "pickup",
+      "readyDate": "2026-03-10"
+    },
+    "result": "eligible",
+    "deadline": "2026-06-08",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-06-08"
+  },
+  {
+    "store": "eddie-bauer",
+    "asOf": "2026-03-31",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "size"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-03-31"
+  },
+  {
+    "store": "hanna-andersson",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-01",
+      "deliveryDate": "2026-03-01"
+    },
+    "item": {
+      "route": "mail",
+      "special": "excluded",
+      "state": "standard"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "torrid",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "special": "excluded",
+      "state": "standard"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "soma",
+    "asOf": "2026-03-01",
+    "receipt": {
+      "channel": "in_store"
+    },
+    "item": {
+      "route": "store",
+      "special": "bra",
+      "state": "unknown"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  }
+]

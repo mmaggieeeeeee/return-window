@@ -1,0 +1,158 @@
+const hints = {
+  "f-qc-category": "Select the product type printed on the item or order confirmation.",
+  "f-qc-sale": "Check the item or receipt for a Final Sale label.",
+  "f-qc-delivery": "Use a separate delivery date for items from another shipment.",
+  "f-qc-condition": "Check the condition, required tags and packaging.",
+  "f-qc-payment": "Select the payment type used for this item.",
+  "f-rf-category": "Select the product type printed on the item or order confirmation.",
+  "f-rf-sale": "Check the item or receipt for a Final Sale label.",
+  "f-rf-delivery": "Use a separate delivery date for items from another shipment.",
+  "f-rf-condition": "Check the condition, required tags and packaging.",
+  "f-rf-swap": "Choose the exchange you want to make for this item.",
+  "thMember": "Hilfiger Club member at purchase. No / Yes / Not sure.",
+  "thRoute": "Where will you return it. Mail to warehouse / Tommy Hilfiger store.",
+  "thProof": "Return documentation. Return slip / Complete alternate order and contact details / Missing or unsure.",
+  "f-thType": "Item category. Apparel / Footwear / Other merchandise.",
+  "f-thCondition": "Unworn with required tags or shoebox. Yes / No / Not sure.",
+  "f-thFinalSale": "Marked Final Sale. No / Yes / Not sure.",
+
+  "rlPayment": "How was the order paid. Original tender (including standard PayPal) / Gift card, including split payment / Returning as gift recipient / Afterpay, PayPal Pay Later or Klarna Financing / Not sure.",
+  "rlFulfillment": "How was the purchase received. Shipped to you / Pickup or ship to store / Not sure.",
+  "rlProof": "Original invoice or store receipt details. Yes / Missing or unsure.",
+  "f-rlType": "Item category. Ordinary merchandise / Watch or fine jewelry / Limited-edition style / Personalized, gift box, coffee, lighting, furniture or rug.",
+  "f-rlCondition": "New with original tags and required packaging. Yes / No / Not sure.",
+  "f-rlExchange": "What exchange would you like. Same item and price in a different size or color / Different item or price / Not sure.",
+  "f-rlInitiated": "Already initiated this exchange. No / Yes.",
+
+  "coProof": "Choose the evidence available to Columbia. A government photo ID is relevant when a store purchase cannot be found.",
+  "coCount": "Count the pieces in this combined return. Ten or more online items must go by mail.",
+  "coPayment": "Select the original tender. Rewards may be treated differently for mail and store returns.",
+  "coGroup": "Check the purchase program on your order. Program discounts can change where an online purchase can be returned.",
+  "coRoute": "Choose your intended return method.",
+  "exRoute": "Choose where you intend to return the purchase. Outlet, retail and mail rules differ.",
+  "exRetail": "Use the seller on your receipt. Express Factory Outlet purchases have separate routing.",
+  "exProof": "Choose the receipt or the actual result of a lookup performed by Express.",
+  "exPieces": "Count all pieces in the proposed holiday courtesy exchange.",
+  "exReplacement": "Compare the current selling price of both items. Express requires an equal or higher replacement value and payment of any difference.",
+  "f-exLabel": "Check for a clearance marking, price ending in .97 or face covering.",
+  tnMobilePay: "Check the payment method on your order confirmation. Some payment methods restrict in-store returns.",
+  tnMember: "XPLR Pass is The North Face membership program. Its field-testing terms can affect a used item.",
+  tnGiftCard: "Include gift cards and rewards used toward this purchase.",
+  "f-tnWashed": "Choose Yes if this item has been laundered or altered since purchase.",
+  "f-tnUsed": "Include outdoor use or field-testing.",
+  "f-tnDefective": "Choose Yes for a suspected manufacturing defect. Warranty review is a separate process.",
+  "f-gsType": "Select the category that best describes this item.",
+  "f-gsCondition": "Check the item and its original tags and packaging.",
+  "f-gsFinalSale": "Check the website, tag or invoice for a Final Sale marking.",
+  "f-gsPayment": "Select how the original purchase was paid for.",
+  "f-gsProof": "Choose the document or information you can provide to the retailer.",
+  "f-gsRoute": "Choose the route you intend to use for this item.",
+  "f-ckType": "Select the category that best describes this item.",
+  "f-ckCondition": "Check the item and its original tags and packaging.",
+  "f-ckProof": "Choose the document or information you can provide to the retailer.",
+  "f-ckRoute": "Choose the route you intend to use for this item.",
+  "ckMember": "My Calvin Rewards membership extends the ordinary mail return period.",
+  evPayment: "Everlane credit and gift-card payments return as store credit.",
+  "f-landsType": "Check for a school logo, personalized wording, an outlet marking, or a different manufacturer.",
+  "f-landsFinalSale": "Look for a Final Sale marking on the receipt or item.",
+  "f-landsCondition": "Check for wear, washing, smoke or damage.",
+  "f-landsProof": "A receipt, order record or successful retailer lookup can establish proof.",
+  "f-landsRefund": "A school-logo uniform receives merchandise credit regardless of this preference.",
+  "f-evType": "Choose underwear or gift card if applicable; the ordinary category includes other merchandise.",
+  "f-evPackaging": "Check whether the original underwear packaging is sealed.",
+  "f-evFinalSale": "Look for the Final Sale badge on the item or receipt. An ordinary sale or discount does not count.",
+  "f-evCondition": "Check the condition, attached tags and original packaging.",
+  "f-evDefect": "Select Yes for a defect or damage you want Everlane to review.",
+  arPayment: "Use the payment method from the original receipt. PayPal and payment plans have special rules for boutique refunds.",
+  arGift: "Choose Yes if you originally bought the item as a gift. Recipients should select Elsewhere.",
+  "f-beanStore": "Use the location or seller on the receipt.",
+  "f-beanProof": "A verified order in your L.L.Bean account counts as proof.",
+  "f-beanCondition": "Check the current condition, including the manufacturer label.",
+  "f-beanReason": "Choose the reason that applies to this item.",
+  "f-beanPayment": "Gift and rewards refunds depend on who bought the item and how it was paid for.",
+  "f-beanRoute": "For PayPal, the return method determines the refund method.",
+  arFulfillment: "Choose boutique pickup if you placed your order online and collected it in store.",
+  "f-arType": "Swimwear needs its liner, shoes need their original box, and certain categories are final sale.",
+  "f-arPrice": "Check the receipt or item tag for the original markdown percentage or a Final Sale marking.",
+  "f-arCondition": "Check the tags, packaging, and condition. For a defect or damage choose the defect option.",
+  "store-search": "Type the retailer on the receipt, then choose its matching directory entry.",
+  brand: "Use the brand printed on the receipt. Sister brands have their own policies.",
+  "ai-file": "Choose receipt pages in reading order. Crop out payment and personal details.",
+  purchaseDate: "Use the transaction date on the store receipt, in MM/DD/YYYY format.",
+  orderDate: "Use the date the order was placed, in MM/DD/YYYY format.",
+  deliveryDate: "Use the date the package arrived, in MM/DD/YYYY format.",
+  estimatedDeliveryDate: "Use the expected arrival date printed on the order confirmation (A&F and Hollister count from it).",
+  hcoGold: "Use your Hollister House Rewards status on the date you placed the order.",
+  onEncore: "Premier and All-Access windows apply only if you were signed in online or gave your phone number in store.",
+  brEncore: "Banana Republic Premier (45 days) and All-Access (60 days) return windows apply only if you were signed in online or gave your phone number in store.",
+  adStoreOrder: "An order placed on a store tablet and shipped to you counts as an online order: use its order confirmation.",
+  adPrime: "Buy with Prime orders are paid through Amazon and follow a separate return policy.",
+  "f-adFinalSale": "Check the product page or receipt for a final-sale label (e.g. face covers, Money Can't Buy Product). A discount alone is insufficient.",
+  "f-adType": "Choose the warranty claim only for a manufacturing defect; for an ordinary return of the same item, choose shoes, clothing or accessories.",
+  proofOfPurchase: "A receipt, invoice, order confirmation or shipping confirmation email counts.",
+  "f-hcoFinalSale": "Check for a final-sale label on the tag, receipt or order. A discount alone is insufficient.",
+  "f-onFinalSale": "Check for a Final Sale label on the tag, receipt or order. A discount alone is insufficient.",
+  gfEncore: "Premier and All-Access windows apply only if you were signed in online or gave your phone number in store.",
+  gfProof: "The Rewards phone number counts only for in-store purchases; online orders need the shipping confirmation email or the original card.",
+  "f-gfFinalSale": "Check for a Final Sale label on the tag, receipt or order. A discount alone is insufficient.",
+  "f-gfType": "Maternity, swimwear and items marked \"mail only\" can be returned only by mail.",
+  fpReceipt: "Free People store returns need the original store sales receipt and the attached price tickets.",
+  "f-fpFinalSale": "Check for a Final Sale label on the tag, receipt or order. A sale price ending in .95 alone is insufficient.",
+  "f-fpType": "Vintage Loves, Nuuly Resale and FP Mart items are named on the product page or order. Other clothing, shoes and accessories count as the first option.",
+  "f-brFinalSale": "Check for a Final Sale label on the tag, receipt or order. A discount alone isn't final sale; masks and Encore Market items are.",
+  "f-brType": "Swimwear and sunglasses have their own Banana Republic conditions and aren't calculated yet.",
+  "f-onType": "Choose Kids' Guarantee claim only if you're claiming under Old Navy's Kids' Guarantee. Other kids' items count as clothing, shoes or accessories.",
+  jcPoints: "Check the receipt or order for J.Crew rewards points used as payment.",
+  "f-jcFinalSale": "Check for a final-sale label on the tag, receipt or order. A discount alone is insufficient.",
+  "f-jcFullPrice": "Choose No if the item was bought at a reduced price. It only affects an online exchange.",
+  shipmentDate: "Zara counts online returns from the date of its shipping confirmation email. Leave blank if you don't have it.",
+  zaWritten: "Zara's order detail shows the last return date. Choose Yes only if a later return-by date is printed there or on your receipt or confirmation.",
+  writtenDate: "Copy the return-by date exactly as Zara shows it, in MM/DD/YYYY format.",
+  "f-zaSale": "Zara's terms say sale merchandise is sold \"as-is\", so a sale purchase is checked separately.",
+  hmFulfillment: "Choose Free In-Store Pickup if you collected the online order in an H&M store; its pickup date then counts as the delivery date.",
+  "f-hmCollab": "Check the tag or product page for a designer collaboration or special collection name (for example Elie Saab H&M).",
+  "f-hmFinalSale": "Check for a Final Sale label on the tag, receipt or order. A discount code or sale price alone is insufficient.",
+  "f-hmPrice": "Full price means no markdown; choose the discount-code option if a code or sitewide promotion lowered the price.",
+  "f-mwExclusion": "Check the tag, receipt or order for a final-sale label, a monogram or personalization, or alterations such as hemming. A discount alone is insufficient.",
+  "f-mwCondition": "Defective means a fault in the item itself. Arrived damaged means it was damaged when it reached you. Damaged after purchase means it happened after you had it.",
+  "f-mwType": "Swimwear, bodysuits and intimates need their original tags and protective liner. Beauty and Marketplace items aren't computed.",
+  "f-lvType": "Choose customized only for a product Levi's customized or embroidered for you.",
+  "f-lvIssue": "Choose a problem only if the item is defective, arrived damaged, or isn't what you ordered.",
+  "f-lvSale": "Answer only for a store purchase without a receipt; sale items need a receipt.",
+  asOf: "Enter the date you want to check eligibility for, in MM/DD/YYYY format.",
+  afVip: "Use your VIP tier on the order date.",
+  luluMember: "Select the membership status that applies to this purchase.",
+  nikeStoreType: "Check the receipt for a Nike Clearance Store designation.",
+  "f-name": "Copy the merchandise description from its receipt line.",
+  "f-sku": "Enter the product code printed next to this item, if available.",
+  "f-luluTags": "Check whether the original hang tags are still attached.",
+  "f-aloParts": "Check the packaging and accessories supplied with this item.",
+  "f-aloExchangeFor": "Choose whether the replacement is another size or a different item.",
+  "f-afFinalSale": "Check for a final-sale label or a custom or personalized item.",
+  "f-nikeCondition": "Check jewelry packaging and tags or the original seal on a LEGO set."
+};
+
+let nextHelp = 0;
+export function addFieldHelp(root) {
+  for (const field of root.querySelectorAll("select, input:not([type=radio]):not([type=checkbox])")) {
+    const label = field.closest("label") || root.querySelector('label[for="' + field.id + '"]');
+    if (!label) continue;
+    const key = field.id || field.classList[0];
+    const text = hints[key] || (/finalsale/i.test(key) ? "Look for a Final Sale label on this item's tag or receipt. A discount alone is insufficient."
+      : /condition/i.test(key) ? "Choose the condition of the item as it is today." : "Select the product category that matches this receipt line.");
+    const title = label.firstChild.textContent.trim();
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "field-help";
+    button.textContent = "?";
+    button.setAttribute("aria-label", "Help with " + title);
+    const pop = document.createElement("span");
+    pop.id = "field-help-" + ++nextHelp;
+    pop.popover = "auto";
+    pop.className = "field-help-text";
+    pop.textContent = text;
+    button.popoverTargetElement = pop;
+    label.before(pop, button);
+    field.setAttribute("aria-describedby", [field.getAttribute("aria-describedby"), pop.id].filter(Boolean).join(" "));
+  }
+}

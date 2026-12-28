@@ -1,0 +1,1001 @@
+[
+  {
+    "store": "jcpenney",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "dillards",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bloomingdales",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "saks",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "neiman-marcus",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "victorias-secret",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-01",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "ugg",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-02"
+  },
+  {
+    "store": "aeropostale",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "rue21",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "in_store",
+      "purchaseDate": "2026-03-01"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-15",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-03-15"
+  },
+  {
+    "store": "hot-topic",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "tommy-bahama",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "lacoste",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bombas",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "jcpenney",
+    "asOf": "2026-04-30",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "jcpenney",
+    "asOf": "2026-05-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "dillards",
+    "asOf": "2026-03-31",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "dillards",
+    "asOf": "2026-04-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bloomingdales",
+    "asOf": "2026-04-02",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bloomingdales",
+    "asOf": "2026-04-03",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "saks",
+    "asOf": "2026-04-02",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "saks",
+    "asOf": "2026-04-03",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "neiman-marcus",
+    "asOf": "2026-04-02",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "neiman-marcus",
+    "asOf": "2026-04-03",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "victorias-secret",
+    "asOf": "2026-04-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-01",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "victorias-secret",
+    "asOf": "2026-04-02",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "ugg",
+    "asOf": "2026-04-02",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-02"
+  },
+  {
+    "store": "ugg",
+    "asOf": "2026-04-03",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "aeropostale",
+    "asOf": "2026-04-30",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-30"
+  },
+  {
+    "store": "aeropostale",
+    "asOf": "2026-05-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "store"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "rue21",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "in_store",
+      "purchaseDate": "2026-03-01"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-15",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-03-15"
+  },
+  {
+    "store": "rue21",
+    "asOf": "2026-03-16",
+    "receipt": {
+      "channel": "in_store",
+      "purchaseDate": "2026-03-01"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "store"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "hot-topic",
+    "asOf": "2026-03-31",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "hot-topic",
+    "asOf": "2026-04-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "tommy-bahama",
+    "asOf": "2026-04-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "tommy-bahama",
+    "asOf": "2026-04-16",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "lacoste",
+    "asOf": "2026-04-02",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-02",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "lacoste",
+    "asOf": "2026-04-03",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bombas",
+    "asOf": "2026-03-31",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bombas",
+    "asOf": "2026-04-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": null,
+    "exchange": "eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "bloomingdales",
+    "asOf": "2026-11-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-15",
+      "shippedDate": "2026-11-15",
+      "deliveryDate": "2026-11-15"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-25",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "saks",
+    "asOf": "2026-12-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-12-15",
+      "shippedDate": "2026-12-15",
+      "deliveryDate": "2026-12-15"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-15",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "saks",
+    "asOf": "2026-12-16",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-12-16",
+      "shippedDate": "2026-12-16",
+      "deliveryDate": "2026-12-16"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-15",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "neiman-marcus",
+    "asOf": "2026-11-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-15",
+      "shippedDate": "2026-11-15",
+      "deliveryDate": "2026-11-15"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-15",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "neiman-marcus",
+    "asOf": "2026-11-23",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-23",
+      "shippedDate": "2026-11-23",
+      "deliveryDate": "2026-11-23"
+    },
+    "item": {
+      "special": "short",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-08",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "victorias-secret",
+    "asOf": "2026-10-28",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-10-28",
+      "shippedDate": "2026-10-28",
+      "deliveryDate": "2026-10-28"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-30",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "hot-topic",
+    "asOf": "2026-11-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-01",
+      "shippedDate": "2026-11-01",
+      "deliveryDate": "2026-11-01"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "tommy-bahama",
+    "asOf": "2026-12-24",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-12-24",
+      "shippedDate": "2026-12-24",
+      "deliveryDate": "2026-12-24"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-02-07",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "aeropostale",
+    "asOf": "2026-12-31",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-12-31",
+      "shippedDate": "2026-12-31",
+      "deliveryDate": "2026-12-31"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "store"
+    },
+    "result": "eligible",
+    "deadline": "2027-03-01",
+    "exchange": "eligible",
+    "exchangeDeadline": "2027-03-01"
+  },
+  {
+    "store": "bombas",
+    "asOf": "2026-11-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-01",
+      "shippedDate": "2026-11-01",
+      "deliveryDate": "2026-11-01"
+    },
+    "item": {
+      "special": "ordinary",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2026-12-31",
+    "exchange": "eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "dillards",
+    "asOf": "2026-11-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-01",
+      "shippedDate": "2026-11-01",
+      "deliveryDate": "2026-11-01"
+    },
+    "item": {
+      "special": "holiday",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-10",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "lacoste",
+    "asOf": "2026-11-01",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-11-01",
+      "shippedDate": "2026-11-01",
+      "deliveryDate": "2026-11-01"
+    },
+    "item": {
+      "special": "holiday",
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": "2027-01-31",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "jcpenney",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "route": "mail",
+      "special": "size"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-05-02"
+  },
+  {
+    "store": "hot-topic",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "route": "mail",
+      "special": "collectible"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-10",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "lacoste",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-02",
+      "deliveryDate": "2026-03-03"
+    },
+    "item": {
+      "route": "mail",
+      "special": "started",
+      "eventDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-18",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "rue21",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "in_store",
+      "purchaseDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store",
+      "special": "excluded"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "tommy-bahama",
+    "asOf": "2026-03-04",
+    "receipt": {
+      "channel": "in_store",
+      "purchaseDate": "2026-03-01"
+    },
+    "item": {
+      "route": "store",
+      "special": "outlet"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-03-31"
+  }
+]

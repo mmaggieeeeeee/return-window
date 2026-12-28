@@ -1,0 +1,507 @@
+[
+  {
+    "store": "skims",
+    "asOf": "2026-03-31",
+    "result": "eligible",
+    "deadline": "2026-03-31"
+  },
+  {
+    "store": "skims",
+    "asOf": "2026-04-01",
+    "result": "not_eligible",
+    "deadline": null
+  },
+  {
+    "store": "fabletics",
+    "asOf": "2026-03-31",
+    "result": "eligible",
+    "deadline": "2026-03-31"
+  },
+  {
+    "store": "fabletics",
+    "asOf": "2026-04-01",
+    "result": "not_eligible",
+    "deadline": null
+  },
+  {
+    "store": "loft",
+    "asOf": "2026-03-31",
+    "result": "eligible",
+    "deadline": "2026-03-31"
+  },
+  {
+    "store": "loft",
+    "asOf": "2026-04-01",
+    "result": "eligible",
+    "deadline": null
+  },
+  {
+    "store": "ann-taylor",
+    "asOf": "2026-03-31",
+    "result": "eligible",
+    "deadline": "2026-03-31"
+  },
+  {
+    "store": "ann-taylor",
+    "asOf": "2026-04-01",
+    "result": "eligible",
+    "deadline": null
+  },
+  {
+    "store": "talbots",
+    "asOf": "2026-03-31",
+    "result": "eligible",
+    "deadline": "2026-03-31"
+  },
+  {
+    "store": "talbots",
+    "asOf": "2026-04-01",
+    "result": "not_eligible",
+    "deadline": null
+  },
+  {
+    "store": "lucky-brand",
+    "asOf": "2026-04-30",
+    "result": "eligible",
+    "deadline": "2026-04-30"
+  },
+  {
+    "store": "lucky-brand",
+    "asOf": "2026-05-01",
+    "result": "not_eligible",
+    "deadline": null
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2026-03-31",
+    "result": "eligible",
+    "deadline": "2026-03-31"
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2026-04-01",
+    "result": "not_eligible",
+    "deadline": null
+  },
+  {
+    "store": "jcrew-factory",
+    "asOf": "2026-03-31",
+    "result": "eligible",
+    "deadline": "2026-03-31"
+  },
+  {
+    "store": "jcrew-factory",
+    "asOf": "2026-04-01",
+    "result": "not_eligible",
+    "deadline": null
+  },
+  {
+    "store": "aerie",
+    "asOf": "2026-03-31",
+    "result": "eligible",
+    "deadline": "2026-03-31"
+  },
+  {
+    "store": "aerie",
+    "asOf": "2026-04-01",
+    "result": "eligible",
+    "deadline": "2026-04-30"
+  },
+  {
+    "store": "nordstrom-rack",
+    "asOf": "2026-04-10",
+    "result": "eligible",
+    "deadline": "2026-04-10"
+  },
+  {
+    "store": "nordstrom-rack",
+    "asOf": "2026-04-11",
+    "result": "not_eligible",
+    "deadline": null
+  },
+  {
+    "store": "skims",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "fabletics",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-07",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-07"
+  },
+  {
+    "store": "loft",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-03",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-03"
+  },
+  {
+    "store": "ann-taylor",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-03",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-03"
+  },
+  {
+    "store": "talbots",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-03-31"
+  },
+  {
+    "store": "lucky-brand",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-07",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-07"
+  },
+  {
+    "store": "jcrew-factory",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-03-31",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-03-31"
+  },
+  {
+    "store": "aerie",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-07",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-05-07"
+  },
+  {
+    "store": "nordstrom-rack",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "deliveryDate": "2026-03-08",
+      "shippedDate": "2026-03-04"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-10",
+    "exchange": "eligible",
+    "exchangeDeadline": "2026-04-10"
+  },
+  {
+    "store": "fabletics",
+    "asOf": "2026-04-07",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-04",
+      "deliveryDate": "2026-03-08"
+    },
+    "item": {
+      "special": "inseam"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-07",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "fabletics",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-04",
+      "deliveryDate": "2026-03-08"
+    },
+    "item": {
+      "special": "points"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2026-04-10",
+    "receipt": {},
+    "item": {
+      "special": "premier"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-15",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2026-04-30",
+    "receipt": {},
+    "item": {
+      "special": "allAccess"
+    },
+    "result": "eligible",
+    "deadline": "2026-04-30",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "aerie",
+    "asOf": "2026-03-15",
+    "receipt": {},
+    "item": {
+      "proof": "none"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "aerie",
+    "asOf": "2027-02-01",
+    "receipt": {
+      "purchaseDate": "2026-10-23"
+    },
+    "item": {},
+    "result": "eligible",
+    "deadline": "2027-02-01",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "aerie",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-04",
+      "deliveryDate": "2026-03-08"
+    },
+    "item": {
+      "special": "pending"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "lucky-brand",
+    "asOf": "2027-02-20",
+    "receipt": {
+      "purchaseDate": "2026-12-31"
+    },
+    "item": {},
+    "result": "eligible",
+    "deadline": "2027-03-01",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "ann-taylor",
+    "asOf": "2026-03-15",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-04",
+      "deliveryDate": "2026-03-08"
+    },
+    "item": {
+      "route": "other"
+    },
+    "result": "not_supported",
+    "deadline": null,
+    "exchange": "not_supported",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "loft",
+    "asOf": "2026-04-04",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-03-01",
+      "shippedDate": "2026-03-04",
+      "deliveryDate": "2026-03-08"
+    },
+    "item": {
+      "route": "mail"
+    },
+    "result": "eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "skims",
+    "asOf": "2026-12-15",
+    "receipt": {
+      "purchaseDate": "2026-10-29"
+    },
+    "item": {
+      "special": "collab"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "nordstrom-rack",
+    "asOf": "2027-01-18",
+    "receipt": {
+      "purchaseDate": "2026-10-05"
+    },
+    "item": {},
+    "result": "eligible",
+    "deadline": "2027-01-18",
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2027-01-15",
+    "receipt": {
+      "purchaseDate": "2026-10-15"
+    },
+    "item": {},
+    "result": "eligible",
+    "deadline": "2027-01-15",
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2027-01-16",
+    "receipt": {
+      "purchaseDate": "2026-10-15"
+    },
+    "item": {},
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2027-01-29",
+    "receipt": {
+      "channel": "online_gap",
+      "orderDate": "2026-12-24",
+      "deliveryDate": "2026-12-30"
+    },
+    "item": {},
+    "result": "eligible",
+    "deadline": "2027-01-29",
+    "exchange": "eligible",
+    "exchangeDeadline": "2027-01-29"
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2026-07-01",
+    "receipt": {},
+    "item": {
+      "state": "defect"
+    },
+    "result": "eligible",
+    "deadline": null,
+    "exchange": "eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2026-03-15",
+    "receipt": {},
+    "item": {
+      "state": "market"
+    },
+    "result": "not_eligible",
+    "deadline": null,
+    "exchange": "not_eligible",
+    "exchangeDeadline": null
+  },
+  {
+    "store": "banana-republic-factory",
+    "asOf": "2026-03-15",
+    "receipt": {},
+    "item": {
+      "state": "conflict"
+    },
+    "result": "needs_confirmation",
+    "deadline": null,
+    "exchange": "needs_confirmation",
+    "exchangeDeadline": null
+  }
+]
