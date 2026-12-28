@@ -13,6 +13,8 @@
 
 Bought two sizes and forgot to send one back? **Return Window** checks a U.S. store’s return and exchange rules for each item on your receipt. See which date matters, what you can get back, and when to act. Save a reminder before you close the tab.
 
+🌱 **[100 U.S. stores](docs/stores.md) and growing.** I’ll keep adding retailers and updating return policies. [Suggest a store or report a policy change](https://github.com/mmaggieeeeeee/return-window/issues/new).
+
 **Free and open source** &nbsp; · &nbsp; Works offline &nbsp; · &nbsp; No account needed &nbsp; · &nbsp; [MIT license](LICENSE)
 
 ## ⚡ Try it in a minute
